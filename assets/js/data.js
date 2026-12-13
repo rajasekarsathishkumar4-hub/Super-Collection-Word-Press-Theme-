@@ -103,9 +103,9 @@ const DEFAULT_CATEGORIES = [
     "image": "assets/img/products/da38664c34a4.webp",
     "subcategories": [
       {
-        "id": "boxy-fit",
-        "name": "Boxy Fit Shirts",
-        "image": "assets/img/products/fa70b9b7559e.webp"
+        "id": "chinese-collar-shirt",
+        "name": "Chinese Collar Shirts",
+        "image": "assets/img/products/bece4267a087.webp"
       },
       {
         "id": "chava-shirts",
@@ -221,15 +221,15 @@ const DEFAULT_CATEGORIES = [
 
 const DEFAULT_PRODUCTS = [
   {
-    "id": "sc-23486-boxy-fit",
-    "name": "Boxy Fit \u2013 Red Black White Check",
+    "id": "sc-23841-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Lemon Yellow",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.6,
-    "reviews": 200,
+    "reviews": 175,
     "tag": "NEW",
     "sizes": [
       "S",
@@ -238,24 +238,28 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/fa70b9b7559e.webp"
+        "image": "assets/img/products/bece4267a087.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
   {
-    "id": "sc-23485-boxy-fit",
-    "name": "Boxy Fit \u2013 Black White Big Check",
+    "id": "sc-23810-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Sea Green",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.7,
-    "reviews": 199,
+    "reviews": 144,
     "tag": "BESTSELLER",
     "sizes": [
       "S",
@@ -264,24 +268,28 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/86942a0f74de.webp"
+        "image": "assets/img/products/43c258716dbb.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
   {
-    "id": "sc-23484-boxy-fit",
-    "name": "Boxy Fit \u2013 Coffee Brown Beige Check",
+    "id": "sc-23809-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Beige",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.8,
-    "reviews": 198,
+    "reviews": 143,
     "tag": "",
     "sizes": [
       "S",
@@ -290,24 +298,28 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/7c247f772fff.webp"
+        "image": "assets/img/products/05effdee9dcc.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
   {
-    "id": "sc-23483-boxy-fit",
-    "name": "Boxy Fit \u2013 Teal Green White Check",
+    "id": "sc-23808-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Purple",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.9,
-    "reviews": 197,
+    "reviews": 142,
     "tag": "",
     "sizes": [
       "S",
@@ -316,24 +328,28 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/1bda85cf392e.webp"
+        "image": "assets/img/products/41884c78b535.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
   {
-    "id": "sc-23482-boxy-fit",
-    "name": "Boxy Fit \u2013 Black White Check",
+    "id": "sc-23807-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Light Grey",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.6,
-    "reviews": 196,
+    "reviews": 141,
     "tag": "",
     "sizes": [
       "S",
@@ -342,24 +358,28 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/43ae5132051d.webp"
+        "image": "assets/img/products/f77a9cd5946f.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
   {
-    "id": "sc-23481-boxy-fit",
-    "name": "Boxy Fit \u2013 Green Black Check",
+    "id": "sc-23806-chinese-collar-shirt",
+    "name": "Chinese Collar Shirt \u2013 Mustard Yellow",
     "category": "shirts",
-    "subcategory": "boxy-fit",
-    "subcategoryLabel": "Boxy Fit Shirts",
-    "price": 399,
+    "subcategory": "chinese-collar-shirt",
+    "subcategoryLabel": "Chinese Collar Shirts",
+    "price": 299,
     "mrp": 699,
     "rating": 4.7,
-    "reviews": 195,
+    "reviews": 140,
     "tag": "",
     "sizes": [
       "S",
@@ -368,11 +388,15 @@ const DEFAULT_PRODUCTS = [
       "XL",
       "XXL"
     ],
-    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "description": "Premium Chinese Collar Shirt from Super Collections. Comfortable fabric and tailored fit.",
     "variants": [
       {
         "color": "Primary",
-        "image": "assets/img/products/2008d356a168.webp"
+        "image": "assets/img/products/fb78dba8a8fb.webp"
+      },
+      {
+        "color": "Style 2",
+        "image": "assets/img/products/157b3c1a77de.webp"
       }
     ]
   },
@@ -3058,10 +3082,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v4",
-  CATEGORIES: "sc_categories_v4",
-  PRODUCTS: "sc_products_v4",
-  COUPONS: "sc_coupons_v4",
+  HERO: "sc_hero_slides_v5",
+  CATEGORIES: "sc_categories_v5",
+  PRODUCTS: "sc_products_v5",
+  COUPONS: "sc_coupons_v5",
   ORDERS: "sc_orders_v1"
 };
 
