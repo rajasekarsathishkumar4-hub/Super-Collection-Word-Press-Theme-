@@ -1,424 +1,3091 @@
 /**
- * Super Collections — Storefront Data
- * 6 Main Categories, 22 Sub-Categories, 6 Individual Products per Sub-Category (132 Products)
+ * Super Collections — Live Storefront Data (Imported from supercollections.in)
+ * 5 Main Categories: Shirts, Pants, T-Shirts, Track Pants, Shorts
  */
 
 const DEFAULT_HERO_SLIDES = [
   {
-    id: "slide-1",
-    badge: "NEW",
-    verticalTag: "Featured Collection",
-    title: "Formal & Party Shirts",
-    startPrice: 799,
-    category: "shirts",
-    image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-shirts",
+    "badge": "NEW",
+    "verticalTag": "Super Collections",
+    "title": "Shirts",
+    "startPrice": 289,
+    "category": "shirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
   },
   {
-    id: "slide-2",
-    badge: "TRENDING",
-    verticalTag: "Street Edition",
-    title: "Oversize Hoodies",
-    startPrice: 1199,
-    category: "hoodies",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-shirts-2",
+    "badge": "TRENDING",
+    "verticalTag": "Chava Shirts",
+    "title": "Chava Shirts",
+    "startPrice": 349,
+    "category": "shirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
   },
   {
-    id: "slide-3",
-    badge: "NEW",
-    verticalTag: "Tailored Fit",
-    title: "Chinos & Cargo Pants",
-    startPrice: 999,
-    category: "pants",
-    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-pants",
+    "badge": "NEW",
+    "verticalTag": "Super Collections",
+    "title": "Pants",
+    "startPrice": 549,
+    "category": "pants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
   },
   {
-    id: "slide-4",
-    badge: "BESTSELLER",
-    verticalTag: "Everyday Comfort",
-    title: "Essential T-Shirts",
-    startPrice: 499,
-    category: "tshirts",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-pants-2",
+    "badge": "TRENDING",
+    "verticalTag": "Jeans Pant",
+    "title": "Jeans Pant",
+    "startPrice": 599,
+    "category": "pants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
   },
   {
-    id: "slide-5",
-    badge: "ACTIVE",
-    verticalTag: "4-Way Stretch",
-    title: "Lycra Track Pants",
-    startPrice: 699,
-    category: "trackpants",
-    image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-tshirts",
+    "badge": "NEW",
+    "verticalTag": "Super Collections",
+    "title": "T-Shirts",
+    "startPrice": 199,
+    "category": "tshirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
   },
   {
-    id: "slide-6",
-    badge: "SUMMER",
-    verticalTag: "Resort Edit",
-    title: "Cotton & Denim Shorts",
-    startPrice: 549,
-    category: "shorts",
-    image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-tshirts-2",
+    "badge": "TRENDING",
+    "verticalTag": "Polo T-Shirts",
+    "title": "Polo T-Shirts",
+    "startPrice": 199,
+    "category": "tshirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
   },
   {
-    id: "slide-7",
-    badge: "PARTY",
-    verticalTag: "Evening Edit",
-    title: "Satin & Lycra Shirts",
-    startPrice: 899,
-    category: "shirts",
-    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80"
+    "id": "slide-trackpants",
+    "badge": "NEW",
+    "verticalTag": "Super Collections",
+    "title": "Track Pants",
+    "startPrice": 189,
+    "category": "trackpants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+  },
+  {
+    "id": "slide-trackpants-2",
+    "badge": "TRENDING",
+    "verticalTag": "Lycra Track Pants",
+    "title": "Lycra Track Pants",
+    "startPrice": 299,
+    "category": "trackpants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+  },
+  {
+    "id": "slide-shorts",
+    "badge": "NEW",
+    "verticalTag": "Super Collections",
+    "title": "Shorts",
+    "startPrice": 119,
+    "category": "shorts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+  },
+  {
+    "id": "slide-shorts-2",
+    "badge": "TRENDING",
+    "verticalTag": "Lycra Shorts",
+    "title": "Lycra Shorts",
+    "startPrice": 119,
+    "category": "shorts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
   }
 ];
 
 const DEFAULT_CATEGORIES = [
   {
-    id: "shirts",
-    name: "Shirts",
-    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "party-wear-shirts", name: "Party Wear Shirts", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=80" },
-      { id: "lycra-shirts", name: "Lycra Shirts", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80" },
-      { id: "formal-shirts", name: "Formal Shirts", image: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=500&q=80" },
-      { id: "casual-shirts", name: "Casual Shirts", image: "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=500&q=80" }
+    "id": "shirts",
+    "name": "Shirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg",
+    "subcategories": [
+      {
+        "id": "boxy-fit",
+        "name": "Boxy Fit Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
+      },
+      {
+        "id": "chava-shirts",
+        "name": "Chava Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
+      },
+      {
+        "id": "double-pocket-shirt",
+        "name": "Double Pocket Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM-1.jpeg"
+      },
+      {
+        "id": "plain-shirts",
+        "name": "Plain & Linen Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.08-PM-1.jpeg"
+      }
     ]
   },
   {
-    id: "pants",
-    name: "Pants",
-    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "jeans", name: "Denim Jeans", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" },
-      { id: "chinos", name: "Slim Chinos", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=500&q=80" },
-      { id: "cargo-pants", name: "Cargo Pants", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=500&q=80" },
-      { id: "formal-trousers", name: "Formal Trousers", image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=500&q=80" }
+    "id": "pants",
+    "name": "Pants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg",
+    "subcategories": [
+      {
+        "id": "cargo-pants",
+        "name": "Cargo Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
+      },
+      {
+        "id": "jeans-pant",
+        "name": "Jeans Pant",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
+      },
+      {
+        "id": "bootcut-pants",
+        "name": "Bootcut Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.40-PM.jpeg"
+      },
+      {
+        "id": "linen-pants",
+        "name": "Linen Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM.jpeg"
+      }
     ]
   },
   {
-    id: "tshirts",
-    name: "T-Shirts",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "oversize-tees", name: "Oversize T-Shirts", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=500&q=80" },
-      { id: "polo-tees", name: "Polo T-Shirts", image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=500&q=80" },
-      { id: "round-neck", name: "Round Neck Tees", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" },
-      { id: "printed-tees", name: "Graphic Printed", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=500&q=80" }
+    "id": "tshirts",
+    "name": "T-Shirts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png",
+    "subcategories": [
+      {
+        "id": "acid-wash-tees",
+        "name": "Acid Wash T-Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
+      },
+      {
+        "id": "polo-tees",
+        "name": "Polo T-Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
+      },
+      {
+        "id": "full-hand-tees",
+        "name": "Full Hand T-Shirts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM.jpeg"
+      }
     ]
   },
   {
-    id: "trackpants",
-    name: "Track Pants",
-    image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "joggers", name: "Cuffed Joggers", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80" },
-      { id: "lycra-tracks", name: "4-Way Lycra Tracks", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" },
-      { id: "slim-tracks", name: "Slim Fit Tracks", image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=500&q=80" }
+    "id": "trackpants",
+    "name": "Track Pants",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg",
+    "subcategories": [
+      {
+        "id": "cargo-track-pants",
+        "name": "Cargo Track Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+      },
+      {
+        "id": "lycra-track-pant",
+        "name": "Lycra Track Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+      },
+      {
+        "id": "popcorn-track-pant",
+        "name": "Popcorn Track Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-3.jpeg"
+      },
+      {
+        "id": "baggy-track-pants",
+        "name": "Baggy Track Pants",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+      }
     ]
   },
   {
-    id: "hoodies",
-    name: "Hoodies",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "oversize-hoodies", name: "Oversize Hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" },
-      { id: "zip-hoodies", name: "Zip Up Hoodies", image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=500&q=80" },
-      { id: "pullover-hoodies", name: "Pullover Hoodies", image: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=500&q=80" },
-      { id: "printed-hoodies", name: "Graphic Hoodies", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=500&q=80" }
-    ]
-  },
-  {
-    id: "shorts",
-    name: "Shorts",
-    image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=500&q=80",
-    subcategories: [
-      { id: "cotton-shorts", name: "Cotton Chino Shorts", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=500&q=80" },
-      { id: "denim-shorts", name: "Denim Shorts", image: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=500&q=80" },
-      { id: "sports-shorts", name: "Sports & Gym Shorts", image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=500&q=80" }
+    "id": "shorts",
+    "name": "Shorts",
+    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png",
+    "subcategories": [
+      {
+        "id": "max-shorts",
+        "name": "Max Shorts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+      },
+      {
+        "id": "lycra-shorts",
+        "name": "Lycra Shorts",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+      }
     ]
   }
 ];
 
-// Curated individual image pools per category
-const IMG_POOLS = {
-  shirts: [
-    "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1563630423918-b58f07336ac9?auto=format&fit=crop&w=700&q=80"
-  ],
-  pants: [
-    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1584865288642-42078afe6942?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80"
-  ],
-  tshirts: [
-    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=700&q=80"
-  ],
-  trackpants: [
-    "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1580906853203-f493dc9ab29f?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80"
-  ],
-  hoodies: [
-    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1542327897-d73f4005b533?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
-  ],
-  shorts: [
-    "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
-    "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=700&q=80"
-  ]
-};
-
-const SUBCATEGORY_PRODUCT_TEMPLATES = {
-  "party-wear-shirts": [
-    { name: "Midnight Satin Party Shirt", price: 1199, tag: "NEW" },
-    { name: "Velvet Sheen Club Shirt", price: 1299, tag: "TRENDING" },
-    { name: "Metallic Weave Evening Shirt", price: 1349, tag: "" },
-    { name: "Slim Silk-Blend Party Shirt", price: 1149, tag: "BESTSELLER" },
-    { name: "Mandarin Collar Cocktail Shirt", price: 1099, tag: "" },
-    { name: "Wine Textured Celebration Shirt", price: 1249, tag: "NEW" }
-  ],
-  "lycra-shirts": [
-    { name: "FlexFit 4-Way Lycra Shirt", price: 899, tag: "BESTSELLER" },
-    { name: "Wrinkle-Free Stretch Shirt", price: 949, tag: "NEW" },
-    { name: "Solid Navy Lycra Slim Shirt", price: 849, tag: "" },
-    { name: "Charcoal Comfort Stretch Shirt", price: 999, tag: "TRENDING" },
-    { name: "Olive Micro-Dot Lycra Shirt", price: 899, tag: "" },
-    { name: "Ice Blue Active Lycra Shirt", price: 929, tag: "" }
-  ],
-  "formal-shirts": [
-    { name: "Executive Crisp White Shirt", price: 949, tag: "BESTSELLER" },
-    { name: "Giza Cotton Sky Blue Formal", price: 999, tag: "" },
-    { name: "Oxford Pinstripe Office Shirt", price: 1099, tag: "NEW" },
-    { name: "French Placket Tailored Shirt", price: 1049, tag: "" },
-    { name: "Classic Checkered Formal Shirt", price: 899, tag: "" },
-    { name: "Slate Grey Boardroom Shirt", price: 979, tag: "TRENDING" }
-  ],
-  "casual-shirts": [
-    { name: "Urban Linen Sand Shirt", price: 799, tag: "SUMMER" },
-    { name: "Washed Denim Casual Shirt", price: 999, tag: "NEW" },
-    { name: "Resort Leaf Printed Shirt", price: 849, tag: "TRENDING" },
-    { name: "Soft Flannel Check Shirt", price: 949, tag: "" },
-    { name: "Mandarin Chambray Casual", price: 829, tag: "" },
-    { name: "Relaxed Cuban Collar Shirt", price: 879, tag: "BESTSELLER" }
-  ],
-  "jeans": [
-    { name: "Vintage Wash Slim Jeans", price: 1399, tag: "BESTSELLER" },
-    { name: "Jet Black Stretch Denim", price: 1299, tag: "NEW" },
-    { name: "Mid-Blue Tapered Jeans", price: 1349, tag: "" },
-    { name: "Ice Blue Distressed Denim", price: 1499, tag: "TRENDING" },
-    { name: "Raw Indigo Straight Jeans", price: 1449, tag: "" },
-    { name: "Charcoal Whiskered Denim", price: 1399, tag: "" }
-  ],
-  "chinos": [
-    { name: "Slim Tapered Khaki Chinos", price: 1149, tag: "TRENDING" },
-    { name: "Navy Stretch Twill Chinos", price: 1199, tag: "BESTSELLER" },
-    { name: "Olive Everyday Smart Chinos", price: 1099, tag: "" },
-    { name: "Stone Beige Soft Chinos", price: 1149, tag: "NEW" },
-    { name: "Charcoal Pleated Chinos", price: 1249, tag: "" },
-    { name: "Sand Ankle-Fit Chinos", price: 1099, tag: "" }
-  ],
-  "cargo-pants": [
-    { name: "6-Pocket Utility Olive Cargo", price: 1299, tag: "NEW" },
-    { name: "Black Ripstop Street Cargo", price: 1349, tag: "TRENDING" },
-    { name: "Sand Baggy Parachute Cargo", price: 1399, tag: "" },
-    { name: "Cuffed Jogger Cargo Pant", price: 1199, tag: "BESTSELLER" },
-    { name: "Slate Tactical Flap Cargo", price: 1299, tag: "" },
-    { name: "Khaki Relaxed Fit Cargo", price: 1249, tag: "" }
-  ],
-  "formal-trousers": [
-    { name: "Classic Black Formal Trouser", price: 1199, tag: "BESTSELLER" },
-    { name: "Charcoal Wool-Blend Trouser", price: 1399, tag: "NEW" },
-    { name: "Navy Slim Office Trouser", price: 1249, tag: "" },
-    { name: "Pinstripe Tailored Trouser", price: 1349, tag: "TRENDING" },
-    { name: "Ash Grey Pleated Trouser", price: 1299, tag: "" },
-    { name: "Espresso Stretch Formal Pant", price: 1199, tag: "" }
-  ],
-  "oversize-tees": [
-    { name: "240GSM Drop-Shoulder Tee", price: 599, tag: "NEW" },
-    { name: "Boxy Acid-Wash Oversize Tee", price: 699, tag: "TRENDING" },
-    { name: "Cream Heavyweight Street Tee", price: 649, tag: "BESTSELLER" },
-    { name: "Sage Green Oversize Fit Tee", price: 599, tag: "" },
-    { name: "Back-Print Urban Oversize Tee", price: 749, tag: "NEW" },
-    { name: "Charcoal Terry Oversize Tee", price: 679, tag: "" }
-  ],
-  "polo-tees": [
-    { name: "Classic Pique Navy Polo", price: 699, tag: "BESTSELLER" },
-    { name: "Tipped Collar White Polo", price: 749, tag: "NEW" },
-    { name: "Zipper Neck Knit Polo", price: 849, tag: "TRENDING" },
-    { name: "Forest Green Cotton Polo", price: 699, tag: "" },
-    { name: "Striped Contrast Collar Polo", price: 799, tag: "" },
-    { name: "Maroon Soft-Touch Polo", price: 729, tag: "" }
-  ],
-  "round-neck": [
-    { name: "100% Supima Cotton Crew Tee", price: 499, tag: "BESTSELLER" },
-    { name: "Pure White Essential Tee", price: 449, tag: "" },
-    { name: "Jet Black Everyday Crew Tee", price: 449, tag: "" },
-    { name: "Heather Grey Soft-Wash Tee", price: 499, tag: "NEW" },
-    { name: "Olive Ribbed Neck Tee", price: 529, tag: "" },
-    { name: "Navy Stretch Jersey Tee", price: 499, tag: "" }
-  ],
-  "printed-tees": [
-    { name: "Retro Typographic Graphic Tee", price: 649, tag: "TRENDING" },
-    { name: "Minimalist Chest Emblem Tee", price: 599, tag: "NEW" },
-    { name: "Street Art Back-Print Tee", price: 699, tag: "BESTSELLER" },
-    { name: "Monochrome Abstract Tee", price: 629, tag: "" },
-    { name: "Vintage Motorsport Graphic Tee", price: 749, tag: "" },
-    { name: "Botanical Line-Art Tee", price: 649, tag: "" }
-  ],
-  "joggers": [
-    { name: "Urban Fleece Cuffed Joggers", price: 849, tag: "BESTSELLER" },
-    { name: "Olive Tapered Cotton Joggers", price: 899, tag: "NEW" },
-    { name: "Black Zip-Pocket Joggers", price: 949, tag: "TRENDING" },
-    { name: "Heather Grey Lounge Joggers", price: 799, tag: "" },
-    { name: "Navy Contrast Stripe Joggers", price: 879, tag: "" },
-    { name: "Stone Heavy Terry Joggers", price: 929, tag: "" }
-  ],
-  "lycra-tracks": [
-    { name: "4-Way Stretch Lycra Track", price: 749, tag: "ACTIVE" },
-    { name: "Quick-Dry Gym Lycra Track", price: 799, tag: "BESTSELLER" },
-    { name: "Reflective Trim Lycra Track", price: 849, tag: "NEW" },
-    { name: "Navy NS Lycra Travel Track", price: 729, tag: "" },
-    { name: "Charcoal Zip-Ankle Lycra", price: 829, tag: "" },
-    { name: "Black Pro-Flex Lycra Track", price: 779, tag: "" }
-  ],
-  "slim-tracks": [
-    { name: "Slim Fit Cotton Track Pant", price: 699, tag: "" },
-    { name: "Tapered Athleisure Track", price: 799, tag: "NEW" },
-    { name: "Side-Panel Mesh Track Pant", price: 749, tag: "TRENDING" },
-    { name: "Midnight Blue Slim Track", price: 729, tag: "" },
-    { name: "Ash Grey Everyday Track", price: 699, tag: "BESTSELLER" },
-    { name: "Olive Minimalist Slim Track", price: 759, tag: "" }
-  ],
-  "oversize-hoodies": [
-    { name: "320GSM Oatmeal Fleece Hoodie", price: 1299, tag: "BESTSELLER" },
-    { name: "Slate Blue Drop-Shoulder Hoodie", price: 1349, tag: "NEW" },
-    { name: "Jet Black Heavyweight Hoodie", price: 1299, tag: "TRENDING" },
-    { name: "Sage Olive Boxy Hoodie", price: 1399, tag: "" },
-    { name: "Washed Charcoal Street Hoodie", price: 1449, tag: "" },
-    { name: "Mocha Brown Oversize Hoodie", price: 1349, tag: "" }
-  ],
-  "zip-hoodies": [
-    { name: "Tech Interlock Zip-Up Hoodie", price: 1449, tag: "NEW" },
-    { name: "Classic Black Full-Zip Hoodie", price: 1299, tag: "BESTSELLER" },
-    { name: "Stone Grey Fleece Zip Hoodie", price: 1349, tag: "" },
-    { name: "Navy Athletic Zip Hoodie", price: 1399, tag: "TRENDING" },
-    { name: "Heather Ash Split-Zip Hoodie", price: 1249, tag: "" },
-    { name: "Olive Utility Zip Hoodie", price: 1429, tag: "" }
-  ],
-  "pullover-hoodies": [
-    { name: "Essential Cotton Pullover", price: 1099, tag: "BESTSELLER" },
-    { name: "Forest Green Cozy Pullover", price: 1149, tag: "" },
-    { name: "Cream Waffle-Knit Pullover", price: 1199, tag: "NEW" },
-    { name: "Navy Kangaroo-Pocket Hoodie", price: 1099, tag: "" },
-    { name: "Maroon Brushed Fleece Hoodie", price: 1149, tag: "" },
-    { name: "Steel Grey Everyday Pullover", price: 1049, tag: "" }
-  ],
-  "printed-hoodies": [
-    { name: "Mountain Graphic Fleece Hoodie", price: 1399, tag: "TRENDING" },
-    { name: "Tokyo Street Back-Print Hoodie", price: 1499, tag: "NEW" },
-    { name: "Minimalist Crest Logo Hoodie", price: 1299, tag: "BESTSELLER" },
-    { name: "Abstract Wave Print Hoodie", price: 1349, tag: "" },
-    { name: "Retro Varsity Patch Hoodie", price: 1449, tag: "" },
-    { name: "Monochrome Typo Hoodie", price: 1399, tag: "" }
-  ],
-  "cotton-shorts": [
-    { name: "Tailored Sand Chino Shorts", price: 649, tag: "SUMMER" },
-    { name: "Navy Stretch Cotton Shorts", price: 649, tag: "BESTSELLER" },
-    { name: "Olive Everyday Chino Shorts", price: 629, tag: "" },
-    { name: "White Resort Cotton Shorts", price: 679, tag: "NEW" },
-    { name: "Khaki Drawstring Shorts", price: 599, tag: "" },
-    { name: "Charcoal Twill Walking Shorts", price: 649, tag: "" }
-  ],
-  "denim-shorts": [
-    { name: "Vintage Blue Denim Shorts", price: 749, tag: "TRENDING" },
-    { name: "Raw-Hem Light Wash Shorts", price: 799, tag: "NEW" },
-    { name: "Jet Black Stretch Jean Shorts", price: 749, tag: "BESTSELLER" },
-    { name: "Distressed Indigo Denim Shorts", price: 829, tag: "" },
-    { name: "Classic Mid-Rise Jean Shorts", price: 699, tag: "" },
-    { name: "Grey Washed Denim Shorts", price: 749, tag: "" }
-  ],
-  "sports-shorts": [
-    { name: "Dry-Fit Graphite Gym Shorts", price: 549, tag: "ACTIVE" },
-    { name: "2-in-1 Compression Run Shorts", price: 699, tag: "NEW" },
-    { name: "Black Mesh-Panel Shorts", price: 529, tag: "BESTSELLER" },
-    { name: "Navy Quick-Dry Training Shorts", price: 549, tag: "" },
-    { name: "Zip-Pocket Tempo Shorts", price: 599, tag: "TRENDING" },
-    { name: "Slate Lightweight Court Shorts", price: 579, tag: "" }
-  ]
-};
-
-const DEFAULT_PRODUCTS = [];
-
-DEFAULT_CATEGORIES.forEach((cat) => {
-  const pool = IMG_POOLS[cat.id] || [];
-  const defaultSizes = cat.id === "pants" || cat.id === "shorts" ? ["30", "32", "34", "36"] : ["S", "M", "L", "XL", "XXL"];
-
-  cat.subcategories.forEach((sub, subIdx) => {
-    const items = SUBCATEGORY_PRODUCT_TEMPLATES[sub.id] || [];
-    items.forEach((item, idx) => {
-      const img1 = pool[(subIdx * 2 + idx) % pool.length];
-      const img2 = pool[(subIdx * 2 + idx + 1) % pool.length];
-      const img3 = pool[(subIdx * 2 + idx + 2) % pool.length];
-
-      DEFAULT_PRODUCTS.push({
-        id: `${sub.id}-${idx + 1}`,
-        name: item.name,
-        category: cat.id,
-        subcategory: sub.id,
-        subcategoryLabel: sub.name,
-        price: item.price,
-        mrp: item.price + 500,
-        rating: Number((4.6 + ((idx + subIdx) % 4) * 0.1).toFixed(1)),
-        reviews: 78 + ((idx * 37 + subIdx * 23) % 210),
-        tag: item.tag,
-        sizes: defaultSizes,
-        description: `Crafted for comfort and style in our ${sub.name} collection. Premium breathable fabric with tailored Super Collections fit.`,
-        variants: [
-          { color: "Primary", image: img1 },
-          { color: "Slate", image: img2 },
-          { color: "Classic", image: img3 }
-        ]
-      });
-    });
-  });
-});
+const DEFAULT_PRODUCTS = [
+  {
+    "id": "sc-23486-boxy-fit",
+    "name": "Boxy Fit \u2013 Red Black White Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviews": 200,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Boxy-Fit-Back-Print-Shirt.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-23485-boxy-fit",
+    "name": "Boxy Fit \u2013 Black White Big Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.7,
+    "reviews": 199,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-23484-boxy-fit",
+    "name": "Boxy Fit \u2013 Coffee Brown Beige Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.8,
+    "reviews": 198,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-23483-boxy-fit",
+    "name": "Boxy Fit \u2013 Teal Green White Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.9,
+    "reviews": 197,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.55-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-23482-boxy-fit",
+    "name": "Boxy Fit \u2013 Black White Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviews": 196,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.56-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-23481-boxy-fit",
+    "name": "Boxy Fit \u2013 Green Black Check",
+    "category": "shirts",
+    "subcategory": "boxy-fit",
+    "subcategoryLabel": "Boxy Fit Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.7,
+    "reviews": 195,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-21569-chava-shirts",
+    "name": "Chava Shirt \u2013 Dark Blue",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviews": 183,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-21568-chava-shirts",
+    "name": "Chava Shirt \u2013 Dusty Pink",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.7,
+    "reviews": 182,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-21567-chava-shirts",
+    "name": "Chava Shirt \u2013 White",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.8,
+    "reviews": 181,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-21566-chava-shirts",
+    "name": "Chava Shirt \u2013 Sandal",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.9,
+    "reviews": 180,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-21565-chava-shirts",
+    "name": "Chava Shirt \u2013 Bottle Green",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviews": 179,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-21564-chava-shirts",
+    "name": "Chava Shirt \u2013 Cream",
+    "category": "shirts",
+    "subcategory": "chava-shirts",
+    "subcategoryLabel": "Chava Shirts",
+    "price": 349,
+    "mrp": 799,
+    "rating": 4.7,
+    "reviews": 178,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Chava Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-26189-double-pocket-shirt",
+    "name": "Double Pocket Shirt \u2013 Maroon",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 243,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-26162-double-pocket-shirt",
+    "name": "Double Pocket Shirt \u2013 Dark Purple",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 216,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.33-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-26161-double-pocket-shirt",
+    "name": "Double Pocket Shirt \u2013 Charcoal Grey",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.8,
+    "reviews": 215,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.34-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-26158-double-pocket-shirt",
+    "name": "Double Pocket Shirt \u2013 Olive Green",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.9,
+    "reviews": 212,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.34-AM-3.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-26157-double-pocket-shirt",
+    "name": "Double Pocket Shirt \u2013 Royal Blue",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 211,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-23690-double-pocket-shirt",
+    "name": "Denim Shirt \u2013 Royal Blue",
+    "category": "shirts",
+    "subcategory": "double-pocket-shirt",
+    "subcategoryLabel": "Double Pocket Shirts",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.7,
+    "reviews": 214,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Double Pocket Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-29-at-11.03.59-PM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-14812-plain-shirts",
+    "name": "Cotton Lenin Plain Shirt Full Sleeve \u2013 Mustard Yellow",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 266,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.08-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-14776-plain-shirts",
+    "name": "Cotton Lenin Plain Shirt Full Sleeve \u2013 Mint Green",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 230,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.06-PM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-14775-plain-shirts",
+    "name": "Cotton Lenin Plain Shirt Full Sleeve \u2013 Light Yellow",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.8,
+    "reviews": 229,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.06-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-14739-plain-shirts",
+    "name": "Cotton Lenin Plain Shirt Full Sleeve \u2013 Sky Blue",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.9,
+    "reviews": 193,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.02-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-14701-plain-shirts",
+    "name": "Cotton Lenin Plain Shirt Full Sleeve \u2013 Royal Blue",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 349,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 155,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.04-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-7585-plain-shirts",
+    "name": "Linen Shirt \u2013 Full Sleeve Magenta",
+    "category": "shirts",
+    "subcategory": "plain-shirts",
+    "subcategoryLabel": "Plain & Linen Shirts",
+    "price": 289,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 259,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Plain & Linen Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-17-at-11.02.46-PM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13647-cargo-pants",
+    "name": "Cargo Pant \u2013 Black",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews": 241,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13646-cargo-pants",
+    "name": "Cargo Pant \u2013 Dark Olive",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.7,
+    "reviews": 240,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM-1.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13645-cargo-pants",
+    "name": "Cargo Pant \u2013 Light Grey",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.8,
+    "reviews": 239,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.48-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13614-cargo-pants",
+    "name": "Cargo Pant \u2013 Off White",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.9,
+    "reviews": 208,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.48-AM-1.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13613-cargo-pants",
+    "name": "Cargo Pant \u2013 Ivory",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews": 207,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.49-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13612-cargo-pants",
+    "name": "Cargo Pant \u2013 Dusty Lavender",
+    "category": "pants",
+    "subcategory": "cargo-pants",
+    "subcategoryLabel": "Cargo Pants",
+    "price": 549,
+    "mrp": 999,
+    "rating": 4.7,
+    "reviews": 206,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Cargo Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.49-AM-1.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8294-jeans-pant",
+    "name": "Jeans Pant \u2013 Dusty Beige",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.6,
+    "reviews": 208,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8263-jeans-pant",
+    "name": "Jeans Pant \u2013 Light Blue",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.7,
+    "reviews": 177,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8262-jeans-pant",
+    "name": "Jeans Pant \u2013 Pearl Grey",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.8,
+    "reviews": 176,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM-1.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8261-jeans-pant",
+    "name": "Jeans Pant \u2013 Baby Blue",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.9,
+    "reviews": 175,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8260-jeans-pant",
+    "name": "Jeans Pant \u2013 Stone Beige",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.6,
+    "reviews": 174,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.09-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-8259-jeans-pant",
+    "name": "Jeans Pant \u2013 Sky Blue",
+    "category": "pants",
+    "subcategory": "jeans-pant",
+    "subcategoryLabel": "Jeans Pant",
+    "price": 599,
+    "mrp": 1499,
+    "rating": 4.7,
+    "reviews": 173,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Jeans Pant from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.09-AM-1.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-22643-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Light Beige",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews": 117,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.40-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22642-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Charcoal Grey",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.7,
+    "reviews": 116,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22611-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Bottle Green",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.8,
+    "reviews": 85,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22610-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Off White",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.9,
+    "reviews": 84,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22609-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Olive Brown",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.6,
+    "reviews": 273,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.42-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22608-bootcut-pants",
+    "name": "Bootcut Pant \u2013 Wine Maroon",
+    "category": "pants",
+    "subcategory": "bootcut-pants",
+    "subcategoryLabel": "Bootcut Pants",
+    "price": 599,
+    "mrp": 999,
+    "rating": 4.7,
+    "reviews": 272,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Bootcut Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.42-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22430-linen-pants",
+    "name": "Linen Pant \u2013 Olive Green",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviews": 94,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22429-linen-pants",
+    "name": "Linen Pant \u2013 Light Grey",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.7,
+    "reviews": 93,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22398-linen-pants",
+    "name": "Linen Pant \u2013 Navy Blue",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.8,
+    "reviews": 252,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22396-linen-pants",
+    "name": "Linen Pant \u2013 Silver Grey",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.9,
+    "reviews": 250,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM-3.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22365-linen-pants",
+    "name": "Linen Pant \u2013 Dark Charcoal Grey",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.6,
+    "reviews": 219,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.02-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-22364-linen-pants",
+    "name": "Linen Pant \u2013 Black",
+    "category": "pants",
+    "subcategory": "linen-pants",
+    "subcategoryLabel": "Linen Pants",
+    "price": 549,
+    "mrp": 799,
+    "rating": 4.7,
+    "reviews": 218,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Linen Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-20896-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Sky Blue",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 270,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-20895-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Coffee Brown",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 269,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.21-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-20894-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Dark Brown",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.8,
+    "reviews": 268,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-20893-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Light Olive Green",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.9,
+    "reviews": 267,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-3.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-20862-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Stone Grey",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 236,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-20861-acid-wash-tees",
+    "name": "Acid Wash T Shirt \u2013 Olive Green",
+    "category": "tshirts",
+    "subcategory": "acid-wash-tees",
+    "subcategoryLabel": "Acid Wash T-Shirts",
+    "price": 199,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 235,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Acid Wash T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24961-polo-tees",
+    "name": "Polo T-Shirt \u2013 Sky Blue",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviews": 155,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24960-polo-tees",
+    "name": "Polo T-Shirt \u2013 Light Grey",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 154,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24959-polo-tees",
+    "name": "Polo T-Shirt \u2013 Turquoise Blue",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.8,
+    "reviews": 153,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24928-polo-tees",
+    "name": "Polo T-Shirt \u2013 Maroon",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.9,
+    "reviews": 122,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.45-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24927-polo-tees",
+    "name": "Polo T-Shirt \u2013 Light Beige",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviews": 121,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.45-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24926-polo-tees",
+    "name": "Polo T-Shirt \u2013 Navy Blue",
+    "category": "tshirts",
+    "subcategory": "polo-tees",
+    "subcategoryLabel": "Polo T-Shirts",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 120,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Polo T-Shirt",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.46-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27571-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Black + White",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 105,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27570-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Sky Blue + White & Red",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 104,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27539-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Teal Green + White & Red",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.8,
+    "reviews": 263,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27538-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Royal Blue + White & Red",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.9,
+    "reviews": 262,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27537-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Dark Grey + White & Red",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 261,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-27536-full-hand-tees",
+    "name": "Full Hand T Shirt \u2013 Light Grey + White & Red",
+    "category": "tshirts",
+    "subcategory": "full-hand-tees",
+    "subcategoryLabel": "Full Hand T-Shirts",
+    "price": 369,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 260,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Full Hand T-Shirts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.16-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-4283-cargo-track-pants",
+    "name": "cargo track (lime green)",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 187,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "IMG_1180",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-1778-cargo-track-pants",
+    "name": "cargo track light grey",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 299,
+    "rating": 4.7,
+    "reviews": 152,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Cargo Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011541.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011546.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-1773-cargo-track-pants",
+    "name": "cargo track dark grey",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 299,
+    "rating": 4.8,
+    "reviews": 147,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Cargo Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011539.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011545.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-1768-cargo-track-pants",
+    "name": "cargo track navy blue",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 299,
+    "rating": 4.9,
+    "reviews": 142,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Cargo Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011542.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011543.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-1763-cargo-track-pants",
+    "name": "cargo track green",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 299,
+    "rating": 4.6,
+    "reviews": 137,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Cargo Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011540.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011544.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-1747-cargo-track-pants",
+    "name": "cargo track black",
+    "category": "trackpants",
+    "subcategory": "cargo-track-pants",
+    "subcategoryLabel": "Cargo Track Pants",
+    "price": 189,
+    "mrp": 299,
+    "rating": 4.7,
+    "reviews": 121,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Cargo Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011538.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011547.jpg"
+      }
+    ]
+  },
+  {
+    "id": "sc-24569-lycra-track-pant",
+    "name": "Lycra Track Pant \u2013 Jet Black",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 143,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lycra Track Pant",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24568-lycra-track-pant",
+    "name": "Lycra Track Pant \u2013 Royal Blue",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.7,
+    "reviews": 142,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lycra Track Pant",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24567-lycra-track-pant",
+    "name": "Lycra Track Pant \u2013 Midnight Blue",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.8,
+    "reviews": 141,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lycra Track Pant",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.25-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24566-lycra-track-pant",
+    "name": "Lycra Track Pant \u2013 Navy Blue",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.9,
+    "reviews": 140,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lycra Track Pant",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.25-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24565-lycra-track-pant",
+    "name": "Lycra Track Pant \u2013 Light Grey",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 299,
+    "mrp": 599,
+    "rating": 4.6,
+    "reviews": 139,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Lycra Track Pant",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Milk-Grey-Athletic-Track-Pants-Display.png"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24635-lycra-track-pant",
+    "name": "Cargo Track \u2013 Charcoal Grey",
+    "category": "trackpants",
+    "subcategory": "lycra-track-pant",
+    "subcategoryLabel": "Lycra Track Pants",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.7,
+    "reviews": 209,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Cargo Track",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25961-popcorn-track-pant",
+    "name": "Popcorn Track Pant \u2013 Camel Beige",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviews": 205,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-3.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25943-popcorn-track-pant",
+    "name": "Popcorn Track Pant \u2013 Dark Chocolate Brown",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 187,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.17-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25942-popcorn-track-pant",
+    "name": "Popcorn Track Pant \u2013 Black",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.8,
+    "reviews": 186,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25941-popcorn-track-pant",
+    "name": "Popcorn Track Pant \u2013 Charcoal Grey",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.9,
+    "reviews": 185,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-1.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25940-popcorn-track-pant",
+    "name": "Popcorn Track Pant \u2013 Navy Blue",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviews": 184,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-18220-popcorn-track-pant",
+    "name": "Baggy Track Pant \u2013 Navy blue",
+    "category": "trackpants",
+    "subcategory": "popcorn-track-pant",
+    "subcategoryLabel": "Popcorn Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 254,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Popcorn Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-18220-baggy-track-pants",
+    "name": "Baggy Track Pant \u2013 Navy blue",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.6,
+    "reviews": 254,
+    "tag": "NEW",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Baggy Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-18175-baggy-track-pants",
+    "name": "Baggy Track Pant \u2013 Black",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 199,
+    "mrp": 499,
+    "rating": 4.7,
+    "reviews": 209,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Premium Baggy Track Pants from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0001-1.jpg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24635-baggy-track-pants",
+    "name": "Cargo Track \u2013 Charcoal Grey",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.8,
+    "reviews": 209,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Cargo Track",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24634-baggy-track-pants",
+    "name": "Cargo Track \u2013 Olive Green",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.9,
+    "reviews": 208,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Cargo Track",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.24-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24633-baggy-track-pants",
+    "name": "Cargo Track \u2013 Light Grey",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.6,
+    "reviews": 207,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Cargo Track",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-24632-baggy-track-pants",
+    "name": "Cargo Track \u2013 Jet Black",
+    "category": "trackpants",
+    "subcategory": "baggy-track-pants",
+    "subcategoryLabel": "Baggy Track Pants",
+    "price": 399,
+    "mrp": 699,
+    "rating": 4.7,
+    "reviews": 206,
+    "tag": "",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "description": "Cargo Track",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.26-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-13100-max-shorts",
+    "name": "Max Shorts Blue",
+    "category": "shorts",
+    "subcategory": "max-shorts",
+    "subcategoryLabel": "Max Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviews": 264,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Max Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13095-max-shorts",
+    "name": "Max Shorts Maroon",
+    "category": "shorts",
+    "subcategory": "max-shorts",
+    "subcategoryLabel": "Max Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.7,
+    "reviews": 259,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Max Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13085-max-shorts",
+    "name": "Max Shorts Black",
+    "category": "shorts",
+    "subcategory": "max-shorts",
+    "subcategoryLabel": "Max Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.8,
+    "reviews": 249,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Max Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.01-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-25345-max-shorts",
+    "name": "Lycra Shorts",
+    "category": "shorts",
+    "subcategory": "max-shorts",
+    "subcategoryLabel": "Max Shorts",
+    "price": 149,
+    "mrp": 399,
+    "rating": 4.9,
+    "reviews": 159,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Max Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Mens-Shorts-Size-Chart-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-25345-lycra-shorts",
+    "name": "Lycra Shorts",
+    "category": "shorts",
+    "subcategory": "lycra-shorts",
+    "subcategoryLabel": "Lycra Shorts",
+    "price": 149,
+    "mrp": 399,
+    "rating": 4.6,
+    "reviews": 159,
+    "tag": "NEW",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Lycra Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Mens-Shorts-Size-Chart-Infographic.png"
+      }
+    ]
+  },
+  {
+    "id": "sc-13100-lycra-shorts",
+    "name": "Max Shorts Blue",
+    "category": "shorts",
+    "subcategory": "lycra-shorts",
+    "subcategoryLabel": "Lycra Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.7,
+    "reviews": 264,
+    "tag": "BESTSELLER",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Lycra Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13095-lycra-shorts",
+    "name": "Max Shorts Maroon",
+    "category": "shorts",
+    "subcategory": "lycra-shorts",
+    "subcategoryLabel": "Lycra Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.8,
+    "reviews": 259,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Lycra Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  },
+  {
+    "id": "sc-13085-lycra-shorts",
+    "name": "Max Shorts Black",
+    "category": "shorts",
+    "subcategory": "lycra-shorts",
+    "subcategoryLabel": "Lycra Shorts",
+    "price": 119,
+    "mrp": 399,
+    "rating": 4.9,
+    "reviews": 249,
+    "tag": "",
+    "sizes": [
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "description": "Premium Lycra Shorts from Super Collections. Comfortable fabric and modern fit.",
+    "variants": [
+      {
+        "color": "Primary",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.01-AM.jpeg"
+      },
+      {
+        "color": "Style 2",
+        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+      }
+    ]
+  }
+];
 
 const DEFAULT_COUPONS = [
   { code: "SUPER10", type: "percent", value: 10, label: "10% OFF" },
-  { code: "WELCOME100", type: "flat", value: 100, label: "₹100 OFF" },
+  { code: "WELCOME100", type: "flat", value: 100, label: "\u20B9100 OFF" },
   { code: "FESTIVE20", type: "percent", value: 20, label: "20% OFF" }
 ];
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v1",
-  CATEGORIES: "sc_categories_v1",
-  PRODUCTS: "sc_products_v1",
-  COUPONS: "sc_coupons_v1",
+  HERO: "sc_hero_slides_v2",
+  CATEGORIES: "sc_categories_v2",
+  PRODUCTS: "sc_products_v2",
+  COUPONS: "sc_coupons_v2",
   ORDERS: "sc_orders_v1"
 };
 
