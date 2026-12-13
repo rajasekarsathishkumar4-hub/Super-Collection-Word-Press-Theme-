@@ -202,7 +202,8 @@ function resetAutoSwipe() {
 function updateHeroSlider(dragProgress = 0) {
   const total = HERO_SLIDES.length;
   const isDesktop = window.innerWidth >= 768;
-  const stepX = isDesktop ? 135 : 82;
+  const stepX = isDesktop ? 135 : 68;
+  const maxVisible = isDesktop ? 3.2 : 1.55;
   const cards = fannedTrack.querySelectorAll(".fanned-card");
   const dots = heroDots.querySelectorAll(".slider-dot");
 
@@ -215,14 +216,14 @@ function updateHeroSlider(dragProgress = 0) {
     const scale = Math.max(0.72, 1 - abs * 0.085);
     const translateX = offset * stepX;
     const zIndex = Math.round(20 - abs);
-    const opacity = abs > 3.2 ? 0 : Math.max(0, 1 - abs * 0.08);
+    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - abs * 0.08);
     const brightness = abs < 0.2 ? 1 : Math.max(0.84, 1 - abs * 0.05);
 
     card.style.transform = `translateX(${translateX}px) scale(${scale})`;
     card.style.zIndex = zIndex;
     card.style.opacity = opacity;
     card.style.filter = `brightness(${brightness})`;
-    card.style.pointerEvents = abs > 3 ? "none" : "auto";
+    card.style.pointerEvents = abs > maxVisible ? "none" : "auto";
     card.classList.toggle("is-active", abs < 0.45);
   });
 
@@ -266,7 +267,7 @@ window.addEventListener("pointermove", (e) => {
   if (Math.abs(lastDragDeltaX) > 6) {
     didSwipeDrag = true;
   }
-  const stepX = window.innerWidth >= 768 ? 135 : 82;
+  const stepX = window.innerWidth >= 768 ? 135 : 68;
   const dragProgress = Math.max(-1.4, Math.min(1.4, lastDragDeltaX / stepX));
   updateHeroSlider(dragProgress);
 });

@@ -433,7 +433,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 455px;
+  height: min(60dvh, 490px);
   margin: 0 auto;
   user-select: none;
   cursor: grab;
@@ -494,8 +494,8 @@ a {
 
 .fanned-card {
   position: absolute;
-  width: 270px;
-  height: 435px;
+  width: min(72vw, 290px);
+  height: min(57dvh, 465px);
   border-radius: 24px;
   overflow: hidden;
   background: #e6eaef;
