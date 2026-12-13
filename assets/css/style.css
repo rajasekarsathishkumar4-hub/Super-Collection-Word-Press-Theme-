@@ -762,8 +762,15 @@ a {
   align-items: center;
   gap: 12px;
   box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+  opacity: 0;
+  transform: translateY(22px) scale(0.95);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color var(--transition), box-shadow var(--transition);
   contain: layout style paint;
+}
+
+.main-cat-card.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
 }
 
 .main-cat-card:hover {
@@ -1473,7 +1480,10 @@ a {
   border-radius: var(--radius-lg);
   overflow: hidden;
   background: var(--bg-soft);
-  aspect-ratio: 4 / 4.5;
+  aspect-ratio: 3 / 4;
+  width: min(100%, 340px);
+  max-height: 54vh;
+  margin: 0 auto;
 }
 
 .detail-main-image-wrap img {
@@ -1624,6 +1634,72 @@ a {
   grid-template-columns: 1fr 1fr;
   gap: 12px;
   margin-top: 26px;
+}
+
+/* Flipkart / Amazon Style Other Colours Strip */
+.detail-other-colors {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.other-colors-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 10px;
+}
+
+.other-colors-row {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+
+.other-colors-row::-webkit-scrollbar {
+  display: none;
+}
+
+.other-color-card {
+  width: 82px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  border: 1.5px solid var(--border);
+  background: var(--bg-surface);
+  padding: 5px;
+  text-align: center;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.other-color-card.active {
+  border-color: var(--navy);
+  background: var(--peach-soft);
+}
+
+.other-color-card img {
+  width: 100%;
+  aspect-ratio: 3 / 3.6;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+}
+
+.other-color-name {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--navy);
+  margin-top: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.other-color-price {
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: var(--text-muted);
 }
 
 .btn-outline-pill {

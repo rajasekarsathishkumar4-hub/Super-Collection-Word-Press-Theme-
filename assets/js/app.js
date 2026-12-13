@@ -81,6 +81,8 @@ const selectedSizeLabel = document.getElementById("selectedSizeLabel");
 const detailSizePills = document.getElementById("detailSizePills");
 const detailAddToCartBtn = document.getElementById("detailAddToCartBtn");
 const detailBuyNowBtn = document.getElementById("detailBuyNowBtn");
+const detailOtherColors = document.getElementById("detailOtherColors");
+const detailOtherColorsRow = document.getElementById("detailOtherColorsRow");
 
 // Cart Drawer
 const cartBackdrop = document.getElementById("cartBackdrop");
@@ -450,9 +452,10 @@ window.addEventListener("popstate", (e) => {
 
 function renderMainCategories() {
   mainCategoryGrid.innerHTML = "";
-  CATEGORIES.forEach((cat) => {
+  CATEGORIES.forEach((cat, idx) => {
     const btn = document.createElement("button");
     btn.className = "main-cat-card";
+    btn.style.transitionDelay = `${Math.min(idx * 65, 260)}ms`;
     btn.innerHTML = `
       <div class="main-cat-thumb">
         <img src="${cat.image}" alt="${cat.name}" loading="lazy" decoding="async" />
@@ -465,6 +468,30 @@ function renderMainCategories() {
     btn.addEventListener("click", () => openCategoryPage(cat.id));
     mainCategoryGrid.appendChild(btn);
   });
+
+  observeCategoryCards();
+}
+
+let catObserver = null;
+function observeCategoryCards() {
+  const cards = mainCategoryGrid.querySelectorAll(".main-cat-card");
+  if (!("IntersectionObserver" in window)) {
+    cards.forEach((c) => c.classList.add("is-visible"));
+    return;
+  }
+  if (catObserver) catObserver.disconnect();
+  catObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          catObserver.unobserve(entry.target);
+        }
+      });
+    },
+    { threshold: 0.12 }
+  );
+  cards.forEach((c) => catObserver.observe(c));
 }
 
 function showHomeView(fromPop = false) {
@@ -788,6 +815,7 @@ function openProductDetail(productId, fromPop = false) {
   updateDetailGallery();
   updateDetailSizes();
   updateDetailFavIcon();
+  renderOtherColors(product);
 
   productModalBackdrop.classList.remove("hidden");
   productDetailModal.classList.remove("hidden");
@@ -797,6 +825,41 @@ function openProductDetail(productId, fromPop = false) {
     const base = history.state || { view: state.viewMode };
     pushNavState({ ...base, modal: "product", productId });
   }
+}
+
+function renderOtherColors(currentProduct) {
+  const siblings = PRODUCTS.filter((p) => p.subcategory === currentProduct.subcategory);
+  if (siblings.length <= 1) {
+    detailOtherColors.classList.add("hidden");
+    return;
+  }
+
+  detailOtherColors.classList.remove("hidden");
+  detailOtherColorsRow.innerHTML = "";
+
+  siblings.forEach((item) => {
+    const card = document.createElement("button");
+    card.className = `other-color-card ${item.id === currentProduct.id ? "active" : ""}`;
+    // Extract short colour/style name after dash if present
+    const shortLabel = item.name.includes("–")
+      ? item.name.split("–").pop().trim()
+      : item.name.includes("-")
+        ? item.name.split("-").pop().trim()
+        : item.name;
+
+    card.innerHTML = `
+      <img src="${item.variants[0]?.image || ""}" alt="${item.name}" loading="lazy" />
+      <div class="other-color-name">${shortLabel}</div>
+      <div class="other-color-price">${formatINR(item.price)}</div>
+    `;
+    card.addEventListener("click", () => {
+      if (item.id !== currentProduct.id) {
+        openProductDetail(item.id, true);
+        productDetailModal.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    });
+    detailOtherColorsRow.appendChild(card);
+  });
 }
 
 function updateDetailGallery() {
