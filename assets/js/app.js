@@ -187,12 +187,20 @@ function initHeroSlider() {
       const bagBtn = e.target.closest(".fanned-bag-btn");
       if (bagBtn) {
         e.stopPropagation();
-        openCategoryPage(bagBtn.dataset.slideCat);
+        if (slide.subcategory) {
+          state.activeCategory = slide.category;
+          openSubcategoryPage(slide.subcategory);
+        } else {
+          openCategoryPage(slide.category);
+        }
         return;
       }
       const activeIdx = mod(Math.round(targetPos), HERO_SLIDES.length);
       if (idx !== activeIdx) {
         goToSlideShortest(idx);
+      } else if (slide.subcategory) {
+        state.activeCategory = slide.category;
+        openSubcategoryPage(slide.subcategory);
       } else {
         openCategoryPage(slide.category);
       }
@@ -241,20 +249,23 @@ function renderHeroFrame() {
     if (offset < -total / 2) offset += total;
 
     const abs = Math.abs(offset);
-    // iOS App Switcher curve: smooth scale + subtle 3D tilt + weighted horizontal curve
-    const scale = Math.max(0.7, 1 - abs * 0.1);
+    if (abs > maxVisible + 0.15) {
+      card.style.display = "none";
+      card.classList.remove("is-active");
+      return;
+    }
+
+    card.style.display = "block";
+    const scale = Math.max(0.72, 1 - abs * 0.1);
     const curvedOffset = Math.sign(offset) * Math.pow(abs, 0.92);
     const translateX = curvedOffset * stepX;
-    const translateZ = -abs * 36;
-    const rotateY = Math.max(-14, Math.min(14, -offset * 6.5));
     const zIndex = Math.round(30 - abs * 4);
-    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.45);
+    const opacity = Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.45);
 
-    card.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    card.style.transform = `translate3d(${translateX.toFixed(1)}px, 0, 0) scale(${scale.toFixed(4)})`;
     card.style.zIndex = zIndex;
     card.style.opacity = opacity.toFixed(3);
-    card.style.visibility = abs > maxVisible + 0.2 ? "hidden" : "visible";
-    card.style.pointerEvents = abs > maxVisible ? "none" : "auto";
+    card.style.pointerEvents = "auto";
     card.classList.toggle("is-active", abs < 0.38);
   });
 
@@ -1238,7 +1249,7 @@ if (drawerCatChips) {
     chip.className = "drawer-cat-chip";
     chip.textContent = cat.name;
     chip.addEventListener("click", () => {
-      closeMobileMenu();
+      closeMobileMenu(true);
       openCategoryPage(cat.id);
     });
     drawerCatChips.appendChild(chip);
@@ -1246,16 +1257,16 @@ if (drawerCatChips) {
 }
 
 drawerFavBtn?.addEventListener("click", () => {
-  closeMobileMenu();
+  closeMobileMenu(true);
   state.favoritesOnly = true;
   state.activeCategory = null;
   state.activeSubcategory = null;
   openSearchOrFavoritesPage();
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({ top: 0, behavior: "instant" });
 });
 
 drawerCartBtn?.addEventListener("click", () => {
-  closeMobileMenu();
+  closeMobileMenu(true);
   openCart();
 });
 

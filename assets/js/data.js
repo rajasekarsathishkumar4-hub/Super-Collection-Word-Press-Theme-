@@ -20,6 +20,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Chava Shirts",
     "startPrice": 349,
     "category": "shirts",
+    "subcategory": "chava-shirts",
     "image": "assets/img/products/ee6a2d107edc.webp"
   },
   {
@@ -38,6 +39,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Jeans Pant",
     "startPrice": 599,
     "category": "pants",
+    "subcategory": "jeans-pant",
     "image": "assets/img/products/ebfc5d17e980.webp"
   },
   {
@@ -56,6 +58,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Polo T-Shirts",
     "startPrice": 199,
     "category": "tshirts",
+    "subcategory": "polo-tees",
     "image": "assets/img/products/00e46dd3d704.webp"
   },
   {
@@ -74,6 +77,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Lycra Track Pants",
     "startPrice": 299,
     "category": "trackpants",
+    "subcategory": "lycra-track-pant",
     "image": "assets/img/products/2367af63038a.webp"
   },
   {
@@ -92,6 +96,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Lycra Shorts",
     "startPrice": 119,
     "category": "shorts",
+    "subcategory": "lycra-shorts",
     "image": "assets/img/products/0516c090aebe.webp"
   }
 ];
@@ -3082,10 +3087,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v5",
-  CATEGORIES: "sc_categories_v5",
-  PRODUCTS: "sc_products_v5",
-  COUPONS: "sc_coupons_v5",
+  HERO: "sc_hero_slides_v6",
+  CATEGORIES: "sc_categories_v6",
+  PRODUCTS: "sc_products_v6",
+  COUPONS: "sc_coupons_v6",
   ORDERS: "sc_orders_v1"
 };
 
