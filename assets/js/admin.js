@@ -20,6 +20,74 @@ const slugify = (text) =>
 
 const formatINR = (num) => `\u20B9${Number(num).toLocaleString("en-IN")}`;
 
+// Compress & convert uploaded image file to Data URL for fast localStorage storage
+const uploadedImages = {
+  banner: "",
+  category: "",
+  subcategory: "",
+  prod1: "",
+  prod2: ""
+};
+
+function compressImageFile(file, maxWidth = 720, quality = 0.78) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = reject;
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = reject;
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement("canvas");
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL("image/jpeg", quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+
+function bindImageUploader(key, fileInputId, previewId, labelId, defaultText) {
+  const input = document.getElementById(fileInputId);
+  const preview = document.getElementById(previewId);
+  const label = document.getElementById(labelId);
+  if (!input) return;
+
+  input.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageFile(file);
+      uploadedImages[key] = dataUrl;
+      preview.src = dataUrl;
+      preview.classList.remove("hidden");
+      label.innerHTML = `${file.name} <small>Ready to save</small>`;
+    } catch {
+      showToast("Could not read image file");
+    }
+  });
+
+  return () => {
+    uploadedImages[key] = "";
+    input.value = "";
+    preview.src = "";
+    preview.classList.add("hidden");
+    label.innerHTML = `${defaultText} <small>JPG, PNG, WEBP</small>`;
+  };
+}
+
+const resetBannerUpload = bindImageUploader("banner", "bannerImageFile", "bannerPreview", "bannerUploadLabel", "Tap to upload image");
+const resetCatUpload = bindImageUploader("category", "catImageFile", "catPreview", "catUploadLabel", "Tap to upload image");
+const resetSubcatUpload = bindImageUploader("subcategory", "subcatImageFile", "subcatPreview", "subcatUploadLabel", "Tap to upload image");
+const resetProd1Upload = bindImageUploader("prod1", "prodImage1File", "prodPreview1", "prodUploadLabel1", "Tap to upload primary image");
+const resetProd2Upload = bindImageUploader("prod2", "prodImage2File", "prodPreview2", "prodUploadLabel2", "Tap to upload variant image");
+
 // Tab Switching
 document.querySelectorAll(".admin-tab").forEach((tab) => {
   tab.addEventListener("click", () => {
@@ -76,6 +144,10 @@ function renderBanners() {
 
 document.getElementById("bannerForm").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!uploadedImages.banner) {
+    showToast("Please upload a banner image!");
+    return;
+  }
   const list = StoreDB.getHeroSlides();
   list.unshift({
     id: `slide-${Date.now()}`,
@@ -84,10 +156,11 @@ document.getElementById("bannerForm").addEventListener("submit", (e) => {
     title: document.getElementById("bannerTitle").value.trim(),
     startPrice: Number(document.getElementById("bannerPrice").value) || 799,
     category: document.getElementById("bannerCatSelect").value,
-    image: document.getElementById("bannerImage").value.trim()
+    image: uploadedImages.banner
   });
   StoreDB.saveHeroSlides(list);
   e.target.reset();
+  resetBannerUpload?.();
   renderBanners();
   showToast("Banner slide added!");
 });
@@ -164,8 +237,12 @@ function renderCategories() {
 
 document.getElementById("catForm").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!uploadedImages.category) {
+    showToast("Please upload a category image!");
+    return;
+  }
   const name = document.getElementById("catName").value.trim();
-  const image = document.getElementById("catImage").value.trim();
+  const image = uploadedImages.category;
   const cats = StoreDB.getCategories();
   const id = slugify(name) || `cat-${Date.now()}`;
 
@@ -177,6 +254,7 @@ document.getElementById("catForm").addEventListener("submit", (e) => {
   cats.push({ id, name, image, subcategories: [] });
   StoreDB.saveCategories(cats);
   e.target.reset();
+  resetCatUpload?.();
   populateCategorySelects();
   renderCategories();
   showToast(`Category "${name}" created!`);
@@ -226,9 +304,13 @@ function renderSubcategories() {
 
 document.getElementById("subcatForm").addEventListener("submit", (e) => {
   e.preventDefault();
+  if (!uploadedImages.subcategory) {
+    showToast("Please upload a sub-category image!");
+    return;
+  }
   const parentId = document.getElementById("subcatParentSelect").value;
   const name = document.getElementById("subcatName").value.trim();
-  const image = document.getElementById("subcatImage").value.trim();
+  const image = uploadedImages.subcategory;
 
   const cats = StoreDB.getCategories();
   const parent = cats.find((c) => c.id === parentId);
@@ -239,6 +321,7 @@ document.getElementById("subcatForm").addEventListener("submit", (e) => {
   StoreDB.saveCategories(cats);
 
   e.target.reset();
+  resetSubcatUpload?.();
   populateCategorySelects();
   renderCategories();
   renderSubcategories();
@@ -310,13 +393,17 @@ document.getElementById("productForm").addEventListener("submit", (e) => {
     showToast("Please create a sub-category first!");
     return;
   }
+  if (!uploadedImages.prod1) {
+    showToast("Please upload a primary product image!");
+    return;
+  }
 
   const cats = StoreDB.getCategories();
   const cat = cats.find((c) => c.id === catId);
   const sub = cat?.subcategories.find((s) => s.id === subId);
 
-  const img1 = document.getElementById("prodImage1").value.trim();
-  const img2 = document.getElementById("prodImage2").value.trim();
+  const img1 = uploadedImages.prod1;
+  const img2 = uploadedImages.prod2;
   const variants = [{ color: "Primary", image: img1 }];
   if (img2) variants.push({ color: "Variant 2", image: img2 });
 
@@ -345,6 +432,8 @@ document.getElementById("productForm").addEventListener("submit", (e) => {
 
   StoreDB.saveProducts(products);
   e.target.reset();
+  resetProd1Upload?.();
+  resetProd2Upload?.();
   document.getElementById("prodSizes").value = "S, M, L, XL, XXL";
   renderProductsAdmin();
   showToast("Product added to store!");
