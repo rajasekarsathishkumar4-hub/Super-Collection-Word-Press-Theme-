@@ -3,7 +3,7 @@
  * 6 Main Categories, 22 Sub-Categories, 6 Individual Products per Sub-Category (132 Products)
  */
 
-const HERO_SLIDES = [
+const DEFAULT_HERO_SLIDES = [
   {
     id: "slide-1",
     badge: "NEW",
@@ -69,7 +69,7 @@ const HERO_SLIDES = [
   }
 ];
 
-const CATEGORIES = [
+const DEFAULT_CATEGORIES = [
   {
     id: "shirts",
     name: "Shirts",
@@ -371,9 +371,9 @@ const SUBCATEGORY_PRODUCT_TEMPLATES = {
   ]
 };
 
-const PRODUCTS = [];
+const DEFAULT_PRODUCTS = [];
 
-CATEGORIES.forEach((cat) => {
+DEFAULT_CATEGORIES.forEach((cat) => {
   const pool = IMG_POOLS[cat.id] || [];
   const defaultSizes = cat.id === "pants" || cat.id === "shorts" ? ["30", "32", "34", "36"] : ["S", "M", "L", "XL", "XXL"];
 
@@ -384,7 +384,7 @@ CATEGORIES.forEach((cat) => {
       const img2 = pool[(subIdx * 2 + idx + 1) % pool.length];
       const img3 = pool[(subIdx * 2 + idx + 2) % pool.length];
 
-      PRODUCTS.push({
+      DEFAULT_PRODUCTS.push({
         id: `${sub.id}-${idx + 1}`,
         name: item.name,
         category: cat.id,
@@ -406,3 +406,59 @@ CATEGORIES.forEach((cat) => {
     });
   });
 });
+
+const DEFAULT_COUPONS = [
+  { code: "SUPER10", type: "percent", value: 10, label: "10% OFF" },
+  { code: "WELCOME100", type: "flat", value: 100, label: "₹100 OFF" },
+  { code: "FESTIVE20", type: "percent", value: 20, label: "20% OFF" }
+];
+
+// LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
+const DB_KEYS = {
+  HERO: "sc_hero_slides_v1",
+  CATEGORIES: "sc_categories_v1",
+  PRODUCTS: "sc_products_v1",
+  COUPONS: "sc_coupons_v1",
+  ORDERS: "sc_orders_v1"
+};
+
+function loadDB(key, fallback) {
+  try {
+    const raw = localStorage.getItem(key);
+    if (!raw) return JSON.parse(JSON.stringify(fallback));
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(fallback));
+  } catch {
+    return JSON.parse(JSON.stringify(fallback));
+  }
+}
+
+function saveDB(key, data) {
+  localStorage.setItem(key, JSON.stringify(data));
+}
+
+const StoreDB = {
+  getHeroSlides: () => loadDB(DB_KEYS.HERO, DEFAULT_HERO_SLIDES),
+  saveHeroSlides: (list) => saveDB(DB_KEYS.HERO, list),
+  getCategories: () => loadDB(DB_KEYS.CATEGORIES, DEFAULT_CATEGORIES),
+  saveCategories: (list) => saveDB(DB_KEYS.CATEGORIES, list),
+  getProducts: () => loadDB(DB_KEYS.PRODUCTS, DEFAULT_PRODUCTS),
+  saveProducts: (list) => saveDB(DB_KEYS.PRODUCTS, list),
+  getCoupons: () => loadDB(DB_KEYS.COUPONS, DEFAULT_COUPONS),
+  saveCoupons: (list) => saveDB(DB_KEYS.COUPONS, list),
+  getOrders: () => loadDB(DB_KEYS.ORDERS, []),
+  saveOrder: (order) => {
+    const orders = loadDB(DB_KEYS.ORDERS, []);
+    orders.unshift(order);
+    saveDB(DB_KEYS.ORDERS, orders);
+    return orders;
+  },
+  resetAll: () => {
+    Object.values(DB_KEYS).forEach((k) => localStorage.removeItem(k));
+  }
+};
+
+let HERO_SLIDES = StoreDB.getHeroSlides();
+let CATEGORIES = StoreDB.getCategories();
+let PRODUCTS = StoreDB.getProducts();
+let COUPONS = StoreDB.getCoupons();

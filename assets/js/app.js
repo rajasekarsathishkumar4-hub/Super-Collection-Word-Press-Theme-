@@ -12,6 +12,7 @@ const state = {
   favoritesOnly: false,
   favorites: new Set(),
   cart: [],
+  appliedCoupon: null,
   detailProduct: null,
   detailVariantIdx: 0,
   detailSize: null
@@ -88,8 +89,39 @@ const closeCartBtn = document.getElementById("closeCartBtn");
 const cartItemsContainer = document.getElementById("cartItemsContainer");
 const cartDrawerCount = document.getElementById("cartDrawerCount");
 const cartSubtotal = document.getElementById("cartSubtotal");
+const cartDiscountRow = document.getElementById("cartDiscountRow");
+const cartDiscountAmount = document.getElementById("cartDiscountAmount");
+const cartTotal = document.getElementById("cartTotal");
 const cartShippingNote = document.getElementById("cartShippingNote");
 const checkoutBtn = document.getElementById("checkoutBtn");
+
+// Coupon Elements
+const couponInput = document.getElementById("couponInput");
+const applyCouponBtn = document.getElementById("applyCouponBtn");
+const couponAppliedRow = document.getElementById("couponAppliedRow");
+const couponAppliedLabel = document.getElementById("couponAppliedLabel");
+const removeCouponBtn = document.getElementById("removeCouponBtn");
+
+// Checkout Modal Elements
+const checkoutBackdrop = document.getElementById("checkoutBackdrop");
+const checkoutModal = document.getElementById("checkoutModal");
+const checkoutBackBtn = document.getElementById("checkoutBackBtn");
+const checkoutHeaderTitle = document.getElementById("checkoutHeaderTitle");
+const checkoutStepPill = document.getElementById("checkoutStepPill");
+const checkoutAddressForm = document.getElementById("checkoutAddressForm");
+const checkoutPaymentStep = document.getElementById("checkoutPaymentStep");
+const checkoutSuccessStep = document.getElementById("checkoutSuccessStep");
+const checkoutMiniItems = document.getElementById("checkoutMiniItems");
+const checkoutMiniTotal = document.getElementById("checkoutMiniTotal");
+const payDeliverTo = document.getElementById("payDeliverTo");
+const payTotalAmount = document.getElementById("payTotalAmount");
+const upiSubbox = document.getElementById("upiSubbox");
+const cardSubbox = document.getElementById("cardSubbox");
+const placeOrderBtn = document.getElementById("placeOrderBtn");
+const confirmedOrderId = document.getElementById("confirmedOrderId");
+const confirmedPayMethod = document.getElementById("confirmedPayMethod");
+const confirmedOrderTotal = document.getElementById("confirmedOrderTotal");
+const doneOrderBtn = document.getElementById("doneOrderBtn");
 
 const toastEl = document.getElementById("toast");
 
@@ -372,6 +404,7 @@ window.addEventListener("popstate", (e) => {
   if (nav.drawer !== "cart") closeCart(true);
   if (nav.drawer !== "menu") closeMobileMenu(true);
   if (nav.modal !== "product") closeProductDetail(true);
+  if (nav.modal !== "checkout") closeCheckoutModal(true);
 
   if (nav.view === "home") {
     showHomeView(true);
@@ -899,20 +932,46 @@ function updateCartQty(key, delta) {
   updateCartUI();
 }
 
-function updateCartUI() {
+function getCartTotals() {
   const totalCount = state.cart.reduce((sum, i) => sum + i.qty, 0);
   const subtotal = state.cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+  let discount = 0;
+
+  if (state.appliedCoupon && subtotal > 0) {
+    if (state.appliedCoupon.type === "percent") {
+      discount = Math.round((subtotal * state.appliedCoupon.value) / 100);
+    } else {
+      discount = Math.min(subtotal, state.appliedCoupon.value);
+    }
+  }
+  const total = Math.max(0, subtotal - discount);
+  return { totalCount, subtotal, discount, total };
+}
+
+function updateCartUI() {
+  const { totalCount, subtotal, discount, total } = getCartTotals();
 
   cartCountBadge.textContent = totalCount;
   bottomCartBadge.textContent = totalCount;
   bottomCartBadge.classList.toggle("hidden", totalCount === 0);
   cartDrawerCount.textContent = `(${totalCount})`;
   cartSubtotal.textContent = formatINR(subtotal);
+  cartTotal.textContent = formatINR(total);
 
-  if (subtotal >= 999) {
+  if (discount > 0 && state.appliedCoupon) {
+    cartDiscountRow.classList.remove("hidden");
+    cartDiscountAmount.textContent = `-${formatINR(discount)}`;
+    couponAppliedRow.classList.remove("hidden");
+    couponAppliedLabel.textContent = `${state.appliedCoupon.code} (${state.appliedCoupon.label})`;
+  } else {
+    cartDiscountRow.classList.add("hidden");
+    couponAppliedRow.classList.add("hidden");
+  }
+
+  if (total >= 999) {
     cartShippingNote.textContent = "You unlocked FREE Pan-India Shipping!";
-  } else if (subtotal > 0) {
-    cartShippingNote.textContent = `Add ${formatINR(999 - subtotal)} more for FREE shipping`;
+  } else if (total > 0) {
+    cartShippingNote.textContent = `Add ${formatINR(999 - total)} more for FREE shipping`;
   } else {
     cartShippingNote.textContent = "Free shipping on orders above \u20B9999";
   }
@@ -971,12 +1030,153 @@ cartNavBtn.addEventListener("click", () => openCart(false));
 closeCartBtn.addEventListener("click", () => closeCart(false));
 cartBackdrop.addEventListener("click", () => closeCart(false));
 
+// Coupon Code Handlers
+applyCouponBtn.addEventListener("click", () => {
+  const code = couponInput.value.trim().toUpperCase();
+  if (!code) {
+    showToast("Enter a coupon code");
+    return;
+  }
+  const latestCoupons = StoreDB.getCoupons();
+  const found = latestCoupons.find((c) => c.code.toUpperCase() === code);
+  if (!found) {
+    showToast("Invalid coupon code (Try SUPER10 or WELCOME100)");
+    return;
+  }
+  state.appliedCoupon = found;
+  couponInput.value = "";
+  updateCartUI();
+  showToast(`Coupon ${found.code} applied!`);
+});
+
+removeCouponBtn.addEventListener("click", () => {
+  state.appliedCoupon = null;
+  updateCartUI();
+  showToast("Coupon removed");
+});
+
+// Checkout & Payment Flow
+let checkoutCustomer = null;
+
+function openCheckoutModal() {
+  const { totalCount, total } = getCartTotals();
+  checkoutMiniItems.textContent = `${totalCount} ${totalCount === 1 ? "item" : "items"}`;
+  checkoutMiniTotal.textContent = formatINR(total);
+
+  checkoutHeaderTitle.textContent = "Delivery Details";
+  checkoutStepPill.textContent = "1 / 2";
+  checkoutStepPill.classList.remove("hidden");
+  checkoutAddressForm.classList.remove("hidden");
+  checkoutPaymentStep.classList.add("hidden");
+  checkoutSuccessStep.classList.add("hidden");
+
+  checkoutBackdrop.classList.remove("hidden");
+  checkoutModal.classList.remove("hidden");
+  document.body.style.overflow = "hidden";
+
+  const base = history.state || { view: state.viewMode };
+  pushNavState({ ...base, modal: "checkout" });
+}
+
+function closeCheckoutModal(fromPop = false) {
+  if (!fromPop && history.state && history.state.modal === "checkout") {
+    history.back();
+    return;
+  }
+  checkoutBackdrop.classList.add("hidden");
+  checkoutModal.classList.add("hidden");
+  document.body.style.overflow = "";
+}
+
 checkoutBtn.addEventListener("click", () => {
   if (state.cart.length === 0) {
     showToast("Your cart is empty!");
     return;
   }
-  showToast("Checkout ready! (Will connect to WooCommerce in Phase 2)");
+  closeCart(true);
+  openCheckoutModal();
+});
+
+checkoutBackBtn.addEventListener("click", () => {
+  if (!checkoutPaymentStep.classList.contains("hidden")) {
+    // Go back from Payment step to Address step
+    checkoutHeaderTitle.textContent = "Delivery Details";
+    checkoutStepPill.textContent = "1 / 2";
+    checkoutPaymentStep.classList.add("hidden");
+    checkoutAddressForm.classList.remove("hidden");
+  } else {
+    closeCheckoutModal(false);
+  }
+});
+
+checkoutBackdrop.addEventListener("click", () => closeCheckoutModal(false));
+
+checkoutAddressForm.addEventListener("submit", (e) => {
+  e.preventDefault();
+  checkoutCustomer = {
+    name: document.getElementById("custName").value.trim(),
+    phone: document.getElementById("custPhone").value.trim(),
+    email: document.getElementById("custEmail").value.trim(),
+    address: document.getElementById("custAddress").value.trim(),
+    city: document.getElementById("custCity").value.trim(),
+    pincode: document.getElementById("custPincode").value.trim()
+  };
+
+  const { total } = getCartTotals();
+  payDeliverTo.textContent = `${checkoutCustomer.name} (${checkoutCustomer.city} - ${checkoutCustomer.pincode})`;
+  payTotalAmount.textContent = formatINR(total);
+
+  checkoutHeaderTitle.textContent = "Payment";
+  checkoutStepPill.textContent = "2 / 2";
+  checkoutAddressForm.classList.add("hidden");
+  checkoutPaymentStep.classList.remove("hidden");
+});
+
+document.querySelectorAll('input[name="payMethod"]').forEach((radio) => {
+  radio.addEventListener("change", () => {
+    document.querySelectorAll(".payment-option").forEach((opt) => opt.classList.remove("active"));
+    radio.closest(".payment-option").classList.add("active");
+
+    upiSubbox.classList.toggle("hidden", radio.value !== "UPI");
+    cardSubbox.classList.toggle("hidden", radio.value !== "Card");
+  });
+});
+
+placeOrderBtn.addEventListener("click", () => {
+  const selectedPay = document.querySelector('input[name="payMethod"]:checked')?.value || "UPI";
+  const { subtotal, discount, total } = getCartTotals();
+  const orderId = `#SC-${Math.floor(10000 + Math.random() * 90000)}`;
+
+  StoreDB.saveOrder({
+    id: orderId,
+    date: new Date().toLocaleString("en-IN"),
+    customer: checkoutCustomer,
+    items: [...state.cart],
+    coupon: state.appliedCoupon ? state.appliedCoupon.code : null,
+    subtotal,
+    discount,
+    total,
+    paymentMethod: selectedPay,
+    status: "Confirmed"
+  });
+
+  confirmedOrderId.textContent = orderId;
+  confirmedPayMethod.textContent = selectedPay;
+  confirmedOrderTotal.textContent = formatINR(total);
+
+  state.cart = [];
+  state.appliedCoupon = null;
+  updateCartUI();
+
+  checkoutHeaderTitle.textContent = "Order Confirmed";
+  checkoutStepPill.classList.add("hidden");
+  checkoutPaymentStep.classList.add("hidden");
+  checkoutSuccessStep.classList.remove("hidden");
+});
+
+doneOrderBtn.addEventListener("click", () => {
+  closeCheckoutModal(false);
+  showHomeView(false);
 });
 
 /* ==========================================================================

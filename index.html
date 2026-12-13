@@ -137,6 +137,13 @@
           </svg>
           <span>Why Super Collections</span>
         </a>
+        <a href="admin.html" class="drawer-link">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </svg>
+          <span>Store Admin</span>
+        </a>
       </nav>
 
       <div class="drawer-quick-cats">
@@ -307,6 +314,7 @@
         <a href="#features">Shipping &amp; Returns</a>
         <a href="#categories">Size Guide</a>
         <a href="#hero">New Arrivals</a>
+        <a href="admin.html">Store Admin</a>
       </div>
     </div>
     <div class="footer-bottom">
@@ -447,14 +455,158 @@
     </div>
 
     <div class="cart-footer" id="cartFooter">
+      <!-- Coupon Code Box -->
+      <div class="coupon-box">
+        <div class="coupon-input-row">
+          <input type="text" id="couponInput" placeholder="Coupon code (e.g. SUPER10)" aria-label="Coupon code" />
+          <button type="button" class="btn-coupon-apply" id="applyCouponBtn">Apply</button>
+        </div>
+        <div class="coupon-applied-row hidden" id="couponAppliedRow">
+          <span class="coupon-tag" id="couponAppliedLabel">SUPER10</span>
+          <button type="button" class="coupon-remove-btn" id="removeCouponBtn">Remove</button>
+        </div>
+      </div>
+
       <div class="cart-summary-row">
         <span>Subtotal</span>
         <strong id="cartSubtotal">&#8377;0</strong>
+      </div>
+      <div class="cart-summary-row discount-row hidden" id="cartDiscountRow">
+        <span>Discount</span>
+        <strong id="cartDiscountAmount">-&#8377;0</strong>
+      </div>
+      <div class="cart-summary-row total-row">
+        <span>Total</span>
+        <strong id="cartTotal">&#8377;0</strong>
       </div>
       <p class="cart-shipping-note" id="cartShippingNote">Free shipping on orders above &#8377;999</p>
       <button class="btn-navy-pill full-width" id="checkoutBtn">Proceed to Checkout</button>
     </div>
   </aside>
+
+  <!-- CHECKOUT & PAYMENT MODAL (Step 1: Address -> Step 2: Payment -> Step 3: Confirmed) -->
+  <div class="modal-backdrop hidden" id="checkoutBackdrop"></div>
+  <section class="checkout-modal hidden" id="checkoutModal" role="dialog" aria-modal="true" aria-label="Checkout">
+    <div class="detail-topbar">
+      <button class="icon-btn" id="checkoutBackBtn" aria-label="Close checkout">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+      <span class="detail-topbar-cat" id="checkoutHeaderTitle">Delivery Details</span>
+      <span class="checkout-step-pill" id="checkoutStepPill">1 / 2</span>
+    </div>
+
+    <div class="checkout-body">
+      <!-- Step 1: Customer Name & Delivery Address -->
+      <form id="checkoutAddressForm" class="checkout-step">
+        <div class="form-group">
+          <label for="custName">Full Name *</label>
+          <input type="text" id="custName" required placeholder="e.g. Karthik Raja" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="custPhone">Mobile Number *</label>
+            <input type="tel" id="custPhone" required pattern="[0-9]{10}" maxlength="10" placeholder="10-digit number" />
+          </div>
+          <div class="form-group">
+            <label for="custEmail">Email (Optional)</label>
+            <input type="email" id="custEmail" placeholder="name@email.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="custAddress">Door No, Street &amp; Area *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House/Flat No, Street Name, Landmark"></textarea>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="custCity">City *</label>
+            <input type="text" id="custCity" required placeholder="e.g. Chennai" />
+          </div>
+          <div class="form-group">
+            <label for="custPincode">Pincode *</label>
+            <input type="text" id="custPincode" required pattern="[0-9]{6}" maxlength="6" placeholder="600001" />
+          </div>
+        </div>
+
+        <div class="checkout-order-mini">
+          <div>
+            <span id="checkoutMiniItems">0 items</span>
+            <strong id="checkoutMiniTotal">&#8377;0</strong>
+          </div>
+          <button type="submit" class="btn-navy-pill full-width">Continue to Payment &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Payment Method Selection -->
+      <div id="checkoutPaymentStep" class="checkout-step hidden">
+        <div class="payment-summary-card">
+          <div>
+            <small>Delivering to</small>
+            <strong id="payDeliverTo">-</strong>
+          </div>
+          <div class="payment-amount-box">
+            <small>Payable</small>
+            <strong id="payTotalAmount">&#8377;0</strong>
+          </div>
+        </div>
+
+        <h3 class="payment-section-title">Select Payment Method</h3>
+        <div class="payment-methods">
+          <label class="payment-option active">
+            <input type="radio" name="payMethod" value="UPI" checked />
+            <div>
+              <strong>UPI (GPay / PhonePe / Paytm)</strong>
+              <span>Instant payment via UPI ID or app</span>
+            </div>
+          </label>
+          <div class="payment-subbox" id="upiSubbox">
+            <input type="text" id="upiIdInput" placeholder="Enter UPI ID (e.g. name@okaxis)" />
+          </div>
+
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="Card" />
+            <div>
+              <strong>Credit / Debit Card</strong>
+              <span>Visa, Mastercard, RuPay</span>
+            </div>
+          </label>
+          <div class="payment-subbox hidden" id="cardSubbox">
+            <input type="text" id="cardNumInput" maxlength="19" placeholder="Card Number (1234 5678 9012 3456)" />
+            <div class="form-row-2" style="margin-top: 8px;">
+              <input type="text" id="cardExpInput" maxlength="5" placeholder="MM/YY" />
+              <input type="password" id="cardCvvInput" maxlength="3" placeholder="CVV" />
+            </div>
+          </div>
+
+          <label class="payment-option">
+            <input type="radio" name="payMethod" value="COD" />
+            <div>
+              <strong>Cash on Delivery (COD)</strong>
+              <span>Pay cash or UPI when order arrives</span>
+            </div>
+          </label>
+        </div>
+
+        <button type="button" class="btn-navy-pill full-width" id="placeOrderBtn" style="margin-top: 18px;">
+          Place Order &amp; Pay
+        </button>
+      </div>
+
+      <!-- Step 3: Order Confirmed Receipt -->
+      <div id="checkoutSuccessStep" class="checkout-step checkout-success hidden">
+        <div class="success-icon-circle">&#10003;</div>
+        <h2>Order Confirmed!</h2>
+        <p>Thank you for shopping with <strong>Super Collections</strong>.</p>
+        <div class="order-receipt-card">
+          <div><span>Order ID</span><strong id="confirmedOrderId">#SC-1001</strong></div>
+          <div><span>Payment</span><strong id="confirmedPayMethod">UPI</strong></div>
+          <div><span>Total Paid</span><strong id="confirmedOrderTotal">&#8377;0</strong></div>
+        </div>
+        <button type="button" class="btn-navy-pill full-width" id="doneOrderBtn">Continue Shopping</button>
+      </div>
+    </div>
+  </section>
 
   <!-- Toast Notification -->
   <div class="toast hidden" id="toast"></div>
