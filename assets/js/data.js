@@ -105,7 +105,7 @@ const DEFAULT_CATEGORIES = [
       {
         "id": "boxy-fit",
         "name": "Boxy Fit Shirts",
-        "image": "assets/img/products/3ab19137687a.webp"
+        "image": "assets/img/products/fa70b9b7559e.webp"
       },
       {
         "id": "chava-shirts",
@@ -241,10 +241,6 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Style 2",
-        "image": "assets/img/products/3ab19137687a.webp"
-      },
-      {
         "color": "Primary",
         "image": "assets/img/products/fa70b9b7559e.webp"
       }
@@ -270,10 +266,6 @@ const DEFAULT_PRODUCTS = [
     ],
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
-      {
-        "color": "Style 2",
-        "image": "assets/img/products/e06a77f0c6cb.webp"
-      },
       {
         "color": "Primary",
         "image": "assets/img/products/86942a0f74de.webp"
@@ -301,10 +293,6 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Style 2",
-        "image": "assets/img/products/e06a77f0c6cb.webp"
-      },
-      {
         "color": "Primary",
         "image": "assets/img/products/7c247f772fff.webp"
       }
@@ -330,10 +318,6 @@ const DEFAULT_PRODUCTS = [
     ],
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
-      {
-        "color": "Style 2",
-        "image": "assets/img/products/e06a77f0c6cb.webp"
-      },
       {
         "color": "Primary",
         "image": "assets/img/products/1bda85cf392e.webp"
@@ -361,10 +345,6 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Style 2",
-        "image": "assets/img/products/e06a77f0c6cb.webp"
-      },
-      {
         "color": "Primary",
         "image": "assets/img/products/43ae5132051d.webp"
       }
@@ -390,10 +370,6 @@ const DEFAULT_PRODUCTS = [
     ],
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
-      {
-        "color": "Style 2",
-        "image": "assets/img/products/e06a77f0c6cb.webp"
-      },
       {
         "color": "Primary",
         "image": "assets/img/products/2008d356a168.webp"
@@ -3082,10 +3058,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v3",
-  CATEGORIES: "sc_categories_v3",
-  PRODUCTS: "sc_products_v3",
-  COUPONS: "sc_coupons_v3",
+  HERO: "sc_hero_slides_v4",
+  CATEGORIES: "sc_categories_v4",
+  PRODUCTS: "sc_products_v4",
+  COUPONS: "sc_coupons_v4",
   ORDERS: "sc_orders_v1"
 };
 
