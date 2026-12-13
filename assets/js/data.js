@@ -11,7 +11,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Shirts",
     "startPrice": 289,
     "category": "shirts",
-    "image": "assets/img/products/da38664c34a4.webp"
+    "image": "assets/img/hero/slide-shirts.webp"
   },
   {
     "id": "slide-shirts-2",
@@ -21,7 +21,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 349,
     "category": "shirts",
     "subcategory": "chava-shirts",
-    "image": "assets/img/products/ee6a2d107edc.webp"
+    "image": "assets/img/hero/slide-shirts-2.webp"
   },
   {
     "id": "slide-pants",
@@ -30,7 +30,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Pants",
     "startPrice": 549,
     "category": "pants",
-    "image": "assets/img/products/38c65b5550c7.webp"
+    "image": "assets/img/hero/slide-pants.webp"
   },
   {
     "id": "slide-pants-2",
@@ -40,7 +40,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 599,
     "category": "pants",
     "subcategory": "jeans-pant",
-    "image": "assets/img/products/ebfc5d17e980.webp"
+    "image": "assets/img/hero/slide-pants-2.webp"
   },
   {
     "id": "slide-tshirts",
@@ -49,7 +49,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "T-Shirts",
     "startPrice": 199,
     "category": "tshirts",
-    "image": "assets/img/products/303d5f1799bb.webp"
+    "image": "assets/img/hero/slide-tshirts.webp"
   },
   {
     "id": "slide-tshirts-2",
@@ -59,7 +59,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 199,
     "category": "tshirts",
     "subcategory": "polo-tees",
-    "image": "assets/img/products/00e46dd3d704.webp"
+    "image": "assets/img/hero/slide-tshirts-2.webp"
   },
   {
     "id": "slide-trackpants",
@@ -68,7 +68,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Track Pants",
     "startPrice": 189,
     "category": "trackpants",
-    "image": "assets/img/products/0255af4068fc.webp"
+    "image": "assets/img/hero/slide-trackpants.webp"
   },
   {
     "id": "slide-trackpants-2",
@@ -78,7 +78,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 299,
     "category": "trackpants",
     "subcategory": "lycra-track-pant",
-    "image": "assets/img/products/2367af63038a.webp"
+    "image": "assets/img/hero/slide-trackpants-2.webp"
   },
   {
     "id": "slide-shorts",
@@ -87,7 +87,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Shorts",
     "startPrice": 119,
     "category": "shorts",
-    "image": "assets/img/products/eb8992b97e6c.webp"
+    "image": "assets/img/hero/slide-shorts.webp"
   },
   {
     "id": "slide-shorts-2",
@@ -97,7 +97,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 119,
     "category": "shorts",
     "subcategory": "lycra-shorts",
-    "image": "assets/img/products/0007174bc156.webp"
+    "image": "assets/img/hero/slide-shorts-2.webp"
   }
 ];
 
@@ -3087,10 +3087,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v7",
-  CATEGORIES: "sc_categories_v7",
-  PRODUCTS: "sc_products_v7",
-  COUPONS: "sc_coupons_v7",
+  HERO: "sc_hero_slides_v8",
+  CATEGORIES: "sc_categories_v8",
+  PRODUCTS: "sc_products_v8",
+  COUPONS: "sc_coupons_v8",
   ORDERS: "sc_orders_v1"
 };
 

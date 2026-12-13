@@ -388,12 +388,8 @@ a {
    ========================================================================== */
 
 .hero-section {
-  padding: 6px 0 16px;
+  padding: 10px 0 18px;
   overflow: hidden;
-  min-height: calc(100dvh - 118px);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
   contain: layout style;
 }
 
@@ -403,8 +399,6 @@ a {
 
 @media (min-width: 900px) {
   .hero-section {
-    min-height: auto;
-    display: block;
     padding: 20px 0 28px;
   }
   .hero-section .container {
@@ -442,9 +436,9 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: calc(100dvh - 230px);
-  min-height: 440px;
-  max-height: 580px;
+  height: calc(100svh - 230px);
+  min-height: 430px;
+  max-height: 540px;
   margin: 0 auto;
   user-select: none;
   cursor: grab;
@@ -505,9 +499,9 @@ a {
 .fanned-card {
   position: absolute;
   width: min(76vw, 330px);
-  height: calc(100dvh - 245px);
-  min-height: 425px;
-  max-height: 560px;
+  height: calc(100svh - 245px);
+  min-height: 415px;
+  max-height: 525px;
   border-radius: 26px;
   overflow: hidden;
   background: #e6eaef;
