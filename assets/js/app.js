@@ -180,7 +180,8 @@ let autoSwipeTimer = null;
 function startAutoSwipe() {
   stopAutoSwipe();
   autoSwipeTimer = setInterval(() => {
-    if (state.viewMode === "home" && !pointerDown) {
+    // Auto-swipe on PC only (disabled on mobile)
+    if (window.innerWidth >= 768 && state.viewMode === "home" && !pointerDown) {
       state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
       updateHeroSlider();
     }
@@ -488,10 +489,11 @@ function renderProducts() {
   }
   emptyState.classList.add("hidden");
 
-  items.forEach((product) => {
+  items.forEach((product, idx) => {
     const isFav = state.favorites.has(product.id);
     const card = document.createElement("article");
     card.className = "product-card";
+    card.style.animationDelay = `${Math.min(idx * 45, 270)}ms`;
     card.innerHTML = `
       <div class="product-img-box">
         <img src="${product.variants[0].image}" alt="${product.name}" loading="lazy" />

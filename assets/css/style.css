@@ -390,6 +390,17 @@ a {
 .hero-section {
   padding: 12px 0 22px;
   overflow: hidden;
+  min-height: calc(100dvh - 125px);
+  display: flex;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero-section {
+    min-height: auto;
+    display: block;
+    padding: 20px 0 28px;
+  }
 }
 
 .hero-header-copy {
@@ -422,7 +433,7 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 375px;
+  height: 455px;
   margin: 0 auto;
   user-select: none;
   cursor: grab;
@@ -483,9 +494,9 @@ a {
 
 .fanned-card {
   position: absolute;
-  width: 230px;
-  height: 360px;
-  border-radius: 22px;
+  width: 270px;
+  height: 435px;
+  border-radius: 24px;
   overflow: hidden;
   background: #e6eaef;
   box-shadow: var(--shadow-md);
@@ -497,8 +508,8 @@ a {
 
 @media (min-width: 768px) {
   .fanned-card {
-    width: 280px;
-    height: 430px;
+    width: 290px;
+    height: 440px;
   }
 }
 
@@ -623,10 +634,16 @@ a {
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.92);
   color: var(--navy);
-  display: grid;
+  display: none;
   place-items: center;
   box-shadow: var(--shadow-md);
   transition: transform 0.2s ease, background 0.2s ease;
+}
+
+@media (min-width: 768px) {
+  .slider-arrow {
+    display: grid;
+  }
 }
 
 .slider-arrow:hover {
@@ -1233,6 +1250,29 @@ a {
   overflow-y: auto;
   display: flex;
   flex-direction: column;
+  animation: modalSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes modalSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes modalPopIn {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
 }
 
 @media (min-width: 900px) {
@@ -1244,6 +1284,22 @@ a {
     border-radius: var(--radius-lg);
     box-shadow: var(--shadow-lg);
     border: 1px solid var(--border);
+    animation: modalPopIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+.product-card {
+  animation: productReveal 0.32s ease both;
+}
+
+@keyframes productReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
