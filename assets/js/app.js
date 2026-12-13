@@ -202,7 +202,7 @@ function resetAutoSwipe() {
 function updateHeroSlider(dragProgress = 0) {
   const total = HERO_SLIDES.length;
   const isDesktop = window.innerWidth >= 768;
-  const stepX = isDesktop ? 135 : 68;
+  const stepX = isDesktop ? 135 : Math.round(window.innerWidth * 0.22);
   const maxVisible = isDesktop ? 3.2 : 1.55;
   const cards = fannedTrack.querySelectorAll(".fanned-card");
   const dots = heroDots.querySelectorAll(".slider-dot");
@@ -267,7 +267,7 @@ window.addEventListener("pointermove", (e) => {
   if (Math.abs(lastDragDeltaX) > 6) {
     didSwipeDrag = true;
   }
-  const stepX = window.innerWidth >= 768 ? 135 : 68;
+  const stepX = window.innerWidth >= 768 ? 135 : Math.round(window.innerWidth * 0.22);
   const dragProgress = Math.max(-1.4, Math.min(1.4, lastDragDeltaX / stepX));
   updateHeroSlider(dragProgress);
 });
