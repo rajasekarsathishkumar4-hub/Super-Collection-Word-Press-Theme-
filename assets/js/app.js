@@ -105,10 +105,17 @@ function showToast(msg) {
 }
 
 /* ==========================================================================
-   1. FANNED HERO SLIDER (Mobile Touch + PC Mouse Drag/Swipe)
+   1. FANNED HERO SLIDER (Apple iOS App Switcher Smooth Physics)
    ========================================================================== */
 
 let didSwipeDrag = false;
+let currentPos = 0;   // Smoothly interpolated float position
+let targetPos = 0;    // Target float/integer position
+let rafId = null;
+
+function mod(n, m) {
+  return ((n % m) + m) % m;
+}
 
 function initHeroSlider() {
   fannedTrack.innerHTML = "";
@@ -152,9 +159,9 @@ function initHeroSlider() {
         openCategoryPage(bagBtn.dataset.slideCat);
         return;
       }
-      if (idx !== state.heroIndex) {
-        state.heroIndex = idx;
-        updateHeroSlider();
+      const activeIdx = mod(Math.round(targetPos), HERO_SLIDES.length);
+      if (idx !== activeIdx) {
+        goToSlideShortest(idx);
       } else {
         openCategoryPage(slide.category);
       }
@@ -166,26 +173,96 @@ function initHeroSlider() {
     dot.className = "slider-dot";
     dot.setAttribute("aria-label", `Go to slide ${idx + 1}`);
     dot.addEventListener("click", () => {
-      state.heroIndex = idx;
-      updateHeroSlider();
+      goToSlideShortest(idx);
     });
     heroDots.appendChild(dot);
   });
 
-  updateHeroSlider();
+  renderHeroFrame();
   startAutoSwipe();
+}
+
+function goToSlideShortest(idx) {
+  const total = HERO_SLIDES.length;
+  const currentMod = mod(Math.round(targetPos), total);
+  let diff = idx - currentMod;
+  if (diff > total / 2) diff -= total;
+  if (diff < -total / 2) diff += total;
+  targetPos = Math.round(targetPos) + diff;
+  state.heroIndex = mod(Math.round(targetPos), total);
+  startPhysicsLoop();
+  resetAutoSwipe();
+}
+
+function renderHeroFrame() {
+  const total = HERO_SLIDES.length;
+  const isDesktop = window.innerWidth >= 768;
+  const stepX = isDesktop ? 140 : Math.round(window.innerWidth * 0.23);
+  const maxVisible = isDesktop ? 3.2 : 1.65;
+  const cards = fannedTrack.querySelectorAll(".fanned-card");
+  const dots = heroDots.querySelectorAll(".slider-dot");
+  const activeIdx = mod(Math.round(currentPos), total);
+  state.heroIndex = activeIdx;
+
+  cards.forEach((card, idx) => {
+    let offset = idx - mod(currentPos, total);
+    if (offset > total / 2) offset -= total;
+    if (offset < -total / 2) offset += total;
+
+    const abs = Math.abs(offset);
+    // iOS App Switcher curve: smooth scale + subtle 3D tilt + weighted horizontal curve
+    const scale = Math.max(0.7, 1 - abs * 0.1);
+    const curvedOffset = Math.sign(offset) * Math.pow(abs, 0.92);
+    const translateX = curvedOffset * stepX;
+    const translateZ = -abs * 36;
+    const rotateY = Math.max(-14, Math.min(14, -offset * 6.5));
+    const zIndex = Math.round(30 - abs * 4);
+    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.35);
+    const brightness = abs < 0.15 ? 1 : Math.max(0.8, 1 - abs * 0.08);
+
+    card.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+    card.style.zIndex = zIndex;
+    card.style.opacity = opacity.toFixed(3);
+    card.style.filter = `brightness(${brightness.toFixed(3)})`;
+    card.style.pointerEvents = abs > maxVisible ? "none" : "auto";
+    card.classList.toggle("is-active", abs < 0.38);
+  });
+
+  dots.forEach((dot, idx) => {
+    dot.classList.toggle("active", idx === activeIdx);
+  });
+}
+
+function startPhysicsLoop() {
+  if (rafId) return;
+  const step = () => {
+    // Slow, weighted iOS-like damping
+    const ease = pointerDown ? 0.28 : 0.11;
+    const diff = targetPos - currentPos;
+
+    if (Math.abs(diff) < 0.001 && !pointerDown) {
+      currentPos = targetPos;
+      renderHeroFrame();
+      rafId = null;
+      return;
+    }
+
+    currentPos += diff * ease;
+    renderHeroFrame();
+    rafId = requestAnimationFrame(step);
+  };
+  rafId = requestAnimationFrame(step);
 }
 
 let autoSwipeTimer = null;
 function startAutoSwipe() {
   stopAutoSwipe();
   autoSwipeTimer = setInterval(() => {
-    // Auto-swipe on PC only (disabled on mobile)
     if (window.innerWidth >= 768 && state.viewMode === "home" && !pointerDown) {
-      state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
-      updateHeroSlider();
+      targetPos += 1;
+      startPhysicsLoop();
     }
-  }, 3200);
+  }, 3600);
 }
 
 function stopAutoSwipe() {
@@ -199,91 +276,70 @@ function resetAutoSwipe() {
   startAutoSwipe();
 }
 
-function updateHeroSlider(dragProgress = 0) {
-  const total = HERO_SLIDES.length;
-  const isDesktop = window.innerWidth >= 768;
-  const stepX = isDesktop ? 135 : Math.round(window.innerWidth * 0.22);
-  const maxVisible = isDesktop ? 3.2 : 1.55;
-  const cards = fannedTrack.querySelectorAll(".fanned-card");
-  const dots = heroDots.querySelectorAll(".slider-dot");
-
-  cards.forEach((card, idx) => {
-    let offset = idx - state.heroIndex + dragProgress;
-    if (offset > total / 2) offset -= total;
-    if (offset < -total / 2) offset += total;
-
-    const abs = Math.abs(offset);
-    const scale = Math.max(0.72, 1 - abs * 0.085);
-    const translateX = offset * stepX;
-    const zIndex = Math.round(20 - abs);
-    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - abs * 0.08);
-    const brightness = abs < 0.2 ? 1 : Math.max(0.84, 1 - abs * 0.05);
-
-    card.style.transform = `translateX(${translateX}px) scale(${scale})`;
-    card.style.zIndex = zIndex;
-    card.style.opacity = opacity;
-    card.style.filter = `brightness(${brightness})`;
-    card.style.pointerEvents = abs > maxVisible ? "none" : "auto";
-    card.classList.toggle("is-active", abs < 0.45);
-  });
-
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle("active", idx === state.heroIndex);
-  });
-}
-
 heroPrevBtn.addEventListener("click", (e) => {
   e.stopPropagation();
-  state.heroIndex = (state.heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
-  updateHeroSlider();
+  targetPos -= 1;
+  startPhysicsLoop();
   resetAutoSwipe();
 });
 
 heroNextBtn.addEventListener("click", (e) => {
   e.stopPropagation();
-  state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
-  updateHeroSlider();
+  targetPos += 1;
+  startPhysicsLoop();
   resetAutoSwipe();
 });
 
-// Real-Time Smooth Pointer Swipe (60fps finger/mouse tracking)
+// Weighted iOS Card Swipe Physics (Finger/Mouse drag with velocity momentum)
 let pointerDown = false;
 let pointerStartX = 0;
-let lastDragDeltaX = 0;
+let dragStartTargetPos = 0;
+let lastPointerX = 0;
+let lastPointerTime = 0;
+let pointerVelocity = 0;
 
 fannedSliderWrapper.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".slider-arrow") || e.target.closest(".fanned-bag-btn")) return;
   pointerDown = true;
   didSwipeDrag = false;
   pointerStartX = e.clientX;
-  lastDragDeltaX = 0;
+  lastPointerX = e.clientX;
+  lastPointerTime = performance.now();
+  pointerVelocity = 0;
+  dragStartTargetPos = currentPos;
   fannedSliderWrapper.classList.add("is-dragging");
-  fannedTrack.querySelectorAll(".fanned-card").forEach((c) => c.classList.add("no-transition"));
+  startPhysicsLoop();
 });
 
 window.addEventListener("pointermove", (e) => {
   if (!pointerDown) return;
-  lastDragDeltaX = e.clientX - pointerStartX;
-  if (Math.abs(lastDragDeltaX) > 6) {
+  const now = performance.now();
+  const dx = e.clientX - pointerStartX;
+  if (Math.abs(dx) > 6) {
     didSwipeDrag = true;
   }
-  const stepX = window.innerWidth >= 768 ? 135 : Math.round(window.innerWidth * 0.22);
-  const dragProgress = Math.max(-1.4, Math.min(1.4, lastDragDeltaX / stepX));
-  updateHeroSlider(dragProgress);
+
+  const dt = Math.max(8, now - lastPointerTime);
+  pointerVelocity = (e.clientX - lastPointerX) / dt;
+  lastPointerX = e.clientX;
+  lastPointerTime = now;
+
+  // Slightly weighted drag sensitivity for smooth, controlled iOS feel
+  const dragScale = window.innerWidth >= 768 ? 220 : Math.max(140, window.innerWidth * 0.45);
+  targetPos = dragStartTargetPos - dx / dragScale;
+  startPhysicsLoop();
 });
 
 function finishSwipe() {
   if (!pointerDown) return;
   pointerDown = false;
   fannedSliderWrapper.classList.remove("is-dragging");
-  fannedTrack.querySelectorAll(".fanned-card").forEach((c) => c.classList.remove("no-transition"));
 
-  if (Math.abs(lastDragDeltaX) > 32) {
-    const steps = lastDragDeltaX < 0 ? 1 : -1;
-    state.heroIndex = (state.heroIndex + steps + HERO_SLIDES.length) % HERO_SLIDES.length;
-  }
-  updateHeroSlider(0);
-  lastDragDeltaX = 0;
+  // Apply gentle momentum from swipe velocity, then snap to nearest card
+  const momentum = -pointerVelocity * 0.45;
+  targetPos = Math.round(targetPos + momentum);
+  startPhysicsLoop();
+
   setTimeout(() => {
     didSwipeDrag = false;
   }, 60);
@@ -292,7 +348,7 @@ function finishSwipe() {
 window.addEventListener("pointerup", finishSwipe);
 window.addEventListener("pointercancel", finishSwipe);
 
-window.addEventListener("resize", updateHeroSlider);
+window.addEventListener("resize", renderHeroFrame);
 
 /* ==========================================================================
    2. HOME VIEW vs CATEGORY PAGE DRILL-DOWN (With Browser/Mobile Back Support)

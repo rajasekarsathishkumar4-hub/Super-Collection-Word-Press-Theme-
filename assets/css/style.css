@@ -499,7 +499,8 @@ a {
   display: flex;
   align-items: center;
   justify-content: center;
-  perspective: 1200px;
+  perspective: 1400px;
+  transform-style: preserve-3d;
 }
 
 .fanned-card {
@@ -512,15 +513,9 @@ a {
   overflow: hidden;
   background: #e6eaef;
   box-shadow: var(--shadow-md);
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              opacity 0.38s ease,
-              filter 0.38s ease;
   cursor: pointer;
-  will-change: transform, opacity;
-}
-
-.fanned-card.no-transition {
-  transition: none !important;
+  will-change: transform, opacity, filter;
+  backface-visibility: hidden;
 }
 
 @media (min-width: 768px) {
