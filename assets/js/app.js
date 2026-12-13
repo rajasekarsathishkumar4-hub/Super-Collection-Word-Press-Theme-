@@ -158,7 +158,7 @@ function initHeroSlider() {
     card.className = "fanned-card";
     card.dataset.index = idx;
     card.innerHTML = `
-      <img src="${slide.image}" alt="${slide.title}" loading="eager" draggable="false" />
+      <img src="${slide.image}" alt="${slide.title}" loading="${idx <= 1 ? "eager" : "lazy"}" ${idx === 0 ? 'fetchpriority="high"' : ""} decoding="async" draggable="false" />
       <div class="fanned-card-overlay">
         <div class="fanned-card-top">
           <span class="pill-new">${slide.badge}</span>
@@ -444,7 +444,7 @@ function renderMainCategories() {
     btn.className = "main-cat-card";
     btn.innerHTML = `
       <div class="main-cat-thumb">
-        <img src="${cat.image}" alt="${cat.name}" loading="lazy" />
+        <img src="${cat.image}" alt="${cat.name}" loading="lazy" decoding="async" />
       </div>
       <div>
         <div class="main-cat-name">${cat.name}</div>
@@ -562,7 +562,7 @@ function renderSubcategoryCards(catId) {
     const card = document.createElement("button");
     card.className = "subcat-card";
     card.innerHTML = `
-      <img src="${sub.image}" alt="${sub.name}" loading="lazy" />
+      <img src="${sub.image}" alt="${sub.name}" loading="lazy" decoding="async" />
       <div>
         <div class="subcat-card-title">${sub.name}</div>
         <div class="subcat-card-meta">${count} ${count === 1 ? "item" : "items"}</div>
