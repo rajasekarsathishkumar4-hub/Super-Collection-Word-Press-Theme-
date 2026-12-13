@@ -97,7 +97,7 @@ const DEFAULT_HERO_SLIDES = [
     "startPrice": 119,
     "category": "shorts",
     "subcategory": "lycra-shorts",
-    "image": "assets/img/products/0516c090aebe.webp"
+    "image": "assets/img/products/0007174bc156.webp"
   }
 ];
 
@@ -3087,10 +3087,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v6",
-  CATEGORIES: "sc_categories_v6",
-  PRODUCTS: "sc_products_v6",
-  COUPONS: "sc_coupons_v6",
+  HERO: "sc_hero_slides_v7",
+  CATEGORIES: "sc_categories_v7",
+  PRODUCTS: "sc_products_v7",
+  COUPONS: "sc_coupons_v7",
   ORDERS: "sc_orders_v1"
 };
 
