@@ -1382,6 +1382,7 @@ a {
   z-index: 80;
   background: var(--bg-page);
   overflow-y: auto;
+  overflow-x: hidden;
   display: flex;
   flex-direction: column;
   animation: modalSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1);
@@ -1461,15 +1462,21 @@ a {
 }
 
 .detail-body {
-  padding: 20px;
+  padding: 16px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 20px;
+}
+
+.detail-gallery,
+.detail-info {
+  min-width: 0;
+  max-width: 100%;
 }
 
 @media (min-width: 768px) {
   .detail-body {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     padding: 28px;
     align-items: start;
   }
@@ -1481,8 +1488,8 @@ a {
   overflow: hidden;
   background: var(--bg-soft);
   aspect-ratio: 3 / 4;
-  width: min(100%, 340px);
-  max-height: 54vh;
+  width: min(100%, 310px);
+  max-height: 48vh;
   margin: 0 auto;
 }
 
@@ -1638,24 +1645,28 @@ a {
 
 /* Flipkart / Amazon Style Other Colours Strip */
 .detail-other-colors {
-  margin-top: 22px;
-  padding-top: 16px;
+  margin-top: 14px;
+  padding-top: 12px;
   border-top: 1px solid var(--border);
+  min-width: 0;
+  max-width: 100%;
 }
 
 .other-colors-title {
-  font-size: 0.88rem;
+  font-size: 0.84rem;
   font-weight: 800;
   color: var(--navy);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .other-colors-row {
   display: flex;
   gap: 10px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 6px;
   scrollbar-width: none;
+  width: 100%;
 }
 
 .other-colors-row::-webkit-scrollbar {
