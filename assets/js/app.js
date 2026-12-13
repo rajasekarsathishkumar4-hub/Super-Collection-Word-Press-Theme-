@@ -568,10 +568,11 @@ function renderSubcategoryCards(catId) {
 
   subcategoryCardsGrid.innerHTML = "";
 
-  cat.subcategories.forEach((sub) => {
+  cat.subcategories.forEach((sub, idx) => {
     const count = PRODUCTS.filter((p) => p.subcategory === sub.id).length;
     const card = document.createElement("button");
     card.className = "subcat-card";
+    card.style.animationDelay = `${Math.min(idx * 55, 220)}ms`;
     card.innerHTML = `
       <img src="${sub.image}" alt="${sub.name}" loading="lazy" decoding="async" />
       <div>
