@@ -162,7 +162,6 @@ function initHeroSlider() {
       <div class="fanned-card-overlay">
         <div class="fanned-card-top">
           <span class="pill-new">${slide.badge}</span>
-          <span class="vertical-tag">${slide.verticalTag}</span>
         </div>
         <div class="fanned-card-bottom">
           <div>

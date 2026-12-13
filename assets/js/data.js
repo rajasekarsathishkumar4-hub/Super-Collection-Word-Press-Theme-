@@ -11,7 +11,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Shirts",
     "startPrice": 289,
     "category": "shirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
+    "image": "assets/img/products/da38664c34a4.webp"
   },
   {
     "id": "slide-shirts-2",
@@ -20,7 +20,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Chava Shirts",
     "startPrice": 349,
     "category": "shirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
+    "image": "assets/img/products/ee6a2d107edc.webp"
   },
   {
     "id": "slide-pants",
@@ -29,7 +29,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Pants",
     "startPrice": 549,
     "category": "pants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
+    "image": "assets/img/products/38c65b5550c7.webp"
   },
   {
     "id": "slide-pants-2",
@@ -38,7 +38,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Jeans Pant",
     "startPrice": 599,
     "category": "pants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
+    "image": "assets/img/products/ebfc5d17e980.webp"
   },
   {
     "id": "slide-tshirts",
@@ -47,7 +47,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "T-Shirts",
     "startPrice": 199,
     "category": "tshirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
+    "image": "assets/img/products/303d5f1799bb.webp"
   },
   {
     "id": "slide-tshirts-2",
@@ -56,7 +56,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Polo T-Shirts",
     "startPrice": 199,
     "category": "tshirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
+    "image": "assets/img/products/00e46dd3d704.webp"
   },
   {
     "id": "slide-trackpants",
@@ -65,7 +65,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Track Pants",
     "startPrice": 189,
     "category": "trackpants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+    "image": "assets/img/products/0255af4068fc.webp"
   },
   {
     "id": "slide-trackpants-2",
@@ -74,7 +74,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Lycra Track Pants",
     "startPrice": 299,
     "category": "trackpants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+    "image": "assets/img/products/2367af63038a.webp"
   },
   {
     "id": "slide-shorts",
@@ -83,7 +83,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Shorts",
     "startPrice": 119,
     "category": "shorts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+    "image": "assets/img/products/eb8992b97e6c.webp"
   },
   {
     "id": "slide-shorts-2",
@@ -92,7 +92,7 @@ const DEFAULT_HERO_SLIDES = [
     "title": "Lycra Shorts",
     "startPrice": 119,
     "category": "shorts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
+    "image": "assets/img/products/0516c090aebe.webp"
   }
 ];
 
@@ -100,120 +100,120 @@ const DEFAULT_CATEGORIES = [
   {
     "id": "shirts",
     "name": "Shirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg",
+    "image": "assets/img/products/da38664c34a4.webp",
     "subcategories": [
       {
         "id": "boxy-fit",
         "name": "Boxy Fit Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
+        "image": "assets/img/products/3ab19137687a.webp"
       },
       {
         "id": "chava-shirts",
         "name": "Chava Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
+        "image": "assets/img/products/ee6a2d107edc.webp"
       },
       {
         "id": "double-pocket-shirt",
         "name": "Double Pocket Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM-1.jpeg"
+        "image": "assets/img/products/13d74f569a0e.webp"
       },
       {
         "id": "plain-shirts",
         "name": "Plain & Linen Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.08-PM-1.jpeg"
+        "image": "assets/img/products/da38664c34a4.webp"
       }
     ]
   },
   {
     "id": "pants",
     "name": "Pants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg",
+    "image": "assets/img/products/38c65b5550c7.webp",
     "subcategories": [
       {
         "id": "cargo-pants",
         "name": "Cargo Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
+        "image": "assets/img/products/38c65b5550c7.webp"
       },
       {
         "id": "jeans-pant",
         "name": "Jeans Pant",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
+        "image": "assets/img/products/ebfc5d17e980.webp"
       },
       {
         "id": "bootcut-pants",
         "name": "Bootcut Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.40-PM.jpeg"
+        "image": "assets/img/products/49e7cbc4dd60.webp"
       },
       {
         "id": "linen-pants",
         "name": "Linen Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM.jpeg"
+        "image": "assets/img/products/fe63d323d9ad.webp"
       }
     ]
   },
   {
     "id": "tshirts",
     "name": "T-Shirts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png",
+    "image": "assets/img/products/303d5f1799bb.webp",
     "subcategories": [
       {
         "id": "acid-wash-tees",
         "name": "Acid Wash T-Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
+        "image": "assets/img/products/303d5f1799bb.webp"
       },
       {
         "id": "polo-tees",
         "name": "Polo T-Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
+        "image": "assets/img/products/00e46dd3d704.webp"
       },
       {
         "id": "full-hand-tees",
         "name": "Full Hand T-Shirts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM.jpeg"
+        "image": "assets/img/products/546a361f2559.webp"
       }
     ]
   },
   {
     "id": "trackpants",
     "name": "Track Pants",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg",
+    "image": "assets/img/products/0255af4068fc.webp",
     "subcategories": [
       {
         "id": "cargo-track-pants",
         "name": "Cargo Track Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+        "image": "assets/img/products/0255af4068fc.webp"
       },
       {
         "id": "lycra-track-pant",
         "name": "Lycra Track Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+        "image": "assets/img/products/2367af63038a.webp"
       },
       {
         "id": "popcorn-track-pant",
         "name": "Popcorn Track Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-3.jpeg"
+        "image": "assets/img/products/a79f4a35ae51.webp"
       },
       {
         "id": "baggy-track-pants",
         "name": "Baggy Track Pants",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+        "image": "assets/img/products/399bbc048371.webp"
       }
     ]
   },
   {
     "id": "shorts",
     "name": "Shorts",
-    "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png",
+    "image": "assets/img/products/eb8992b97e6c.webp",
     "subcategories": [
       {
         "id": "max-shorts",
         "name": "Max Shorts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+        "image": "assets/img/products/eb8992b97e6c.webp"
       },
       {
         "id": "lycra-shorts",
         "name": "Lycra Shorts",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+        "image": "assets/img/products/0007174bc156.webp"
       }
     ]
   }
@@ -241,12 +241,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.58-AM.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/3ab19137687a.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Boxy-Fit-Back-Print-Shirt.png"
+        "color": "Primary",
+        "image": "assets/img/products/fa70b9b7559e.webp"
       }
     ]
   },
@@ -271,12 +271,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/e06a77f0c6cb.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+        "color": "Primary",
+        "image": "assets/img/products/86942a0f74de.webp"
       }
     ]
   },
@@ -301,12 +301,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM-2.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/e06a77f0c6cb.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+        "color": "Primary",
+        "image": "assets/img/products/7c247f772fff.webp"
       }
     ]
   },
@@ -331,12 +331,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.55-AM.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/e06a77f0c6cb.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+        "color": "Primary",
+        "image": "assets/img/products/1bda85cf392e.webp"
       }
     ]
   },
@@ -361,12 +361,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.56-AM.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/e06a77f0c6cb.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+        "color": "Primary",
+        "image": "assets/img/products/43ae5132051d.webp"
       }
     ]
   },
@@ -391,12 +391,12 @@ const DEFAULT_PRODUCTS = [
     "description": "Premium Boxy Fit Shirts from Super Collections. Comfortable fabric and modern fit.",
     "variants": [
       {
-        "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-12.00.57-AM-1.jpeg"
+        "color": "Style 2",
+        "image": "assets/img/products/e06a77f0c6cb.webp"
       },
       {
-        "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-28-at-10.43.40-AM.jpeg"
+        "color": "Primary",
+        "image": "assets/img/products/2008d356a168.webp"
       }
     ]
   },
@@ -422,11 +422,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM.jpeg"
+        "image": "assets/img/products/ee6a2d107edc.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -452,11 +452,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM-2.jpeg"
+        "image": "assets/img/products/db4554e78789.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -482,11 +482,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.36-AM-1.jpeg"
+        "image": "assets/img/products/900f7f2bb131.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -512,11 +512,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM.jpeg"
+        "image": "assets/img/products/9c205e68c924.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -542,11 +542,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM-2.jpeg"
+        "image": "assets/img/products/bb2e14604d8d.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -572,11 +572,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-17-at-12.19.35-AM-1.jpeg"
+        "image": "assets/img/products/e0198323218f.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Chava-Shirt-Size-Chart-Poster.png"
+        "image": "assets/img/products/9ab9485ae93a.webp"
       }
     ]
   },
@@ -602,11 +602,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM-1.jpeg"
+        "image": "assets/img/products/13d74f569a0e.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide.png"
+        "image": "assets/img/products/3b17d9932b05.webp"
       }
     ]
   },
@@ -632,11 +632,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.33-AM.jpeg"
+        "image": "assets/img/products/553d9a7a0d91.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+        "image": "assets/img/products/240498dc8339.webp"
       }
     ]
   },
@@ -662,11 +662,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.34-AM.jpeg"
+        "image": "assets/img/products/a0479b96f71f.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+        "image": "assets/img/products/240498dc8339.webp"
       }
     ]
   },
@@ -692,11 +692,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.34-AM-3.jpeg"
+        "image": "assets/img/products/381cf98dfb2b.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+        "image": "assets/img/products/240498dc8339.webp"
       }
     ]
   },
@@ -722,11 +722,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-01-at-8.06.35-AM.jpeg"
+        "image": "assets/img/products/b2929b8937fc.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/Double-Pocket-Shirt-Size-Guide-1.png"
+        "image": "assets/img/products/240498dc8339.webp"
       }
     ]
   },
@@ -752,7 +752,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-29-at-11.03.59-PM.jpeg"
+        "image": "assets/img/products/088a20787820.webp"
       }
     ]
   },
@@ -778,11 +778,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.08-PM-1.jpeg"
+        "image": "assets/img/products/da38664c34a4.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+        "image": "assets/img/products/bd76c6c6a1bf.webp"
       }
     ]
   },
@@ -808,11 +808,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.06-PM-2.jpeg"
+        "image": "assets/img/products/706e51e39a4c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+        "image": "assets/img/products/bd76c6c6a1bf.webp"
       }
     ]
   },
@@ -838,11 +838,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.06-PM-1.jpeg"
+        "image": "assets/img/products/1b506dcf154c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+        "image": "assets/img/products/bd76c6c6a1bf.webp"
       }
     ]
   },
@@ -868,11 +868,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.02-PM-1.jpeg"
+        "image": "assets/img/products/b25695148f0c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+        "image": "assets/img/products/bd76c6c6a1bf.webp"
       }
     ]
   },
@@ -898,11 +898,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/WhatsApp-Image-2026-08-31-at-11.08.04-PM.jpeg"
+        "image": "assets/img/products/af234b9be65b.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-1-2026-10_20_30-AM.png"
+        "image": "assets/img/products/bd76c6c6a1bf.webp"
       }
     ]
   },
@@ -928,7 +928,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-17-at-11.02.46-PM.jpeg"
+        "image": "assets/img/products/3708fad80a45.webp"
       }
     ]
   },
@@ -953,7 +953,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM.jpeg"
+        "image": "assets/img/products/38c65b5550c7.webp"
       }
     ]
   },
@@ -978,7 +978,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.47-AM-1.jpeg"
+        "image": "assets/img/products/a5f63b5e7afd.webp"
       }
     ]
   },
@@ -1003,7 +1003,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.48-AM.jpeg"
+        "image": "assets/img/products/cb13cd63ce01.webp"
       }
     ]
   },
@@ -1028,7 +1028,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.48-AM-1.jpeg"
+        "image": "assets/img/products/f2a5fbcb83d2.webp"
       }
     ]
   },
@@ -1053,7 +1053,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.49-AM.jpeg"
+        "image": "assets/img/products/4cee81a4dabc.webp"
       }
     ]
   },
@@ -1078,7 +1078,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-25-at-6.55.49-AM-1.jpeg"
+        "image": "assets/img/products/4d1d3ca5cff4.webp"
       }
     ]
   },
@@ -1103,7 +1103,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.07-AM.jpeg"
+        "image": "assets/img/products/ebfc5d17e980.webp"
       }
     ]
   },
@@ -1128,7 +1128,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM.jpeg"
+        "image": "assets/img/products/c3f69430db17.webp"
       }
     ]
   },
@@ -1153,7 +1153,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM-1.jpeg"
+        "image": "assets/img/products/34dfa93df0de.webp"
       }
     ]
   },
@@ -1178,7 +1178,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.08-AM-2.jpeg"
+        "image": "assets/img/products/1209a1bcbc27.webp"
       }
     ]
   },
@@ -1203,7 +1203,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.09-AM.jpeg"
+        "image": "assets/img/products/aa990cf247ae.webp"
       }
     ]
   },
@@ -1228,7 +1228,7 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/07/WhatsApp-Image-2026-07-23-at-6.44.09-AM-1.jpeg"
+        "image": "assets/img/products/18b20d87e57b.webp"
       }
     ]
   },
@@ -1253,11 +1253,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.40-PM.jpeg"
+        "image": "assets/img/products/49e7cbc4dd60.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1282,11 +1282,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM.jpeg"
+        "image": "assets/img/products/9293d25f5b38.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1311,11 +1311,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM-1.jpeg"
+        "image": "assets/img/products/d218dbc22c2d.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1340,11 +1340,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.41-PM-2.jpeg"
+        "image": "assets/img/products/c50fd3efadbf.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1369,11 +1369,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.42-PM.jpeg"
+        "image": "assets/img/products/9414d194c05c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1398,11 +1398,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-21-at-11.39.42-PM-1.jpeg"
+        "image": "assets/img/products/2ab2382cd974.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Modern-Bootcut-Pants-Size-Guide.png"
+        "image": "assets/img/products/4c4dbb81770e.webp"
       }
     ]
   },
@@ -1427,11 +1427,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM.jpeg"
+        "image": "assets/img/products/fe63d323d9ad.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1456,11 +1456,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.04-AM-1.jpeg"
+        "image": "assets/img/products/e44fdfb47701.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1485,11 +1485,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM.jpeg"
+        "image": "assets/img/products/f4174eaf84e2.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1514,11 +1514,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM-3.jpeg"
+        "image": "assets/img/products/ab930f80e89c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1543,11 +1543,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.02-AM.jpeg"
+        "image": "assets/img/products/62ea6fae8392.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1572,11 +1572,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-12-03-at-7.17.03-AM-2.jpeg"
+        "image": "assets/img/products/945a0864c895.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Linen-Pants-Size-Guide-Infographic.png"
+        "image": "assets/img/products/378901d6bff5.webp"
       }
     ]
   },
@@ -1602,11 +1602,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/Stonewashed-Blue-Super-Collection-Tee.png"
+        "image": "assets/img/products/303d5f1799bb.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1632,11 +1632,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.21-PM-1.jpeg"
+        "image": "assets/img/products/db9b94d22927.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1662,11 +1662,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM.jpeg"
+        "image": "assets/img/products/f4cccd61c0ed.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1692,11 +1692,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-3.jpeg"
+        "image": "assets/img/products/3240099c38aa.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1722,11 +1722,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-2.jpeg"
+        "image": "assets/img/products/53637fbc3fd5.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1752,11 +1752,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-12-at-11.42.20-PM-1.jpeg"
+        "image": "assets/img/products/f1457435458e.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/10/WhatsApp-Image-2026-10-07-at-11.10.30-PM-3.jpeg"
+        "image": "assets/img/products/78bdd19a8981.webp"
       }
     ]
   },
@@ -1782,11 +1782,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM.jpeg"
+        "image": "assets/img/products/00e46dd3d704.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1812,11 +1812,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM-1.jpeg"
+        "image": "assets/img/products/7362eea73cc3.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1842,11 +1842,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.44-AM-2.jpeg"
+        "image": "assets/img/products/1cf645875d6b.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1872,11 +1872,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.45-AM.jpeg"
+        "image": "assets/img/products/570b23c1d255.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1902,11 +1902,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.45-AM-1.jpeg"
+        "image": "assets/img/products/8879ae8aa471.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1932,11 +1932,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-18-at-6.49.46-AM.jpeg"
+        "image": "assets/img/products/e8d190dc2178.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/364916f7a2d18f16_wa_inbound_1869592424086216.jpg"
+        "image": "assets/img/products/db69a168c984.webp"
       }
     ]
   },
@@ -1962,11 +1962,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM.jpeg"
+        "image": "assets/img/products/546a361f2559.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -1992,11 +1992,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.14-AM-1.jpeg"
+        "image": "assets/img/products/d392e2979e8f.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -2022,11 +2022,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM.jpeg"
+        "image": "assets/img/products/27a6af7ef520.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -2052,11 +2052,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM-1.jpeg"
+        "image": "assets/img/products/a06030674f07.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -2082,11 +2082,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.15-AM-2.jpeg"
+        "image": "assets/img/products/fc88889a99f3.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -2112,11 +2112,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.16-AM.jpeg"
+        "image": "assets/img/products/2771cddaeb49.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/12/WhatsApp-Image-2026-12-11-at-6.53.17-AM.jpeg"
+        "image": "assets/img/products/8a967c6836af.webp"
       }
     ]
   },
@@ -2142,11 +2142,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+        "image": "assets/img/products/0255af4068fc.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/06/6188025293822431961-1.jpg"
+        "image": "assets/img/products/0255af4068fc.webp"
       }
     ]
   },
@@ -2172,11 +2172,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011541.jpg"
+        "image": "assets/img/products/449f1f92b4ce.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011546.jpg"
+        "image": "assets/img/products/7436fadcff4e.webp"
       }
     ]
   },
@@ -2202,11 +2202,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011539.jpg"
+        "image": "assets/img/products/041e974df215.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011545.jpg"
+        "image": "assets/img/products/001d5cd48556.webp"
       }
     ]
   },
@@ -2232,11 +2232,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011542.jpg"
+        "image": "assets/img/products/a18c45277e33.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011543.jpg"
+        "image": "assets/img/products/c43d04be8f0f.webp"
       }
     ]
   },
@@ -2262,11 +2262,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011540.jpg"
+        "image": "assets/img/products/cfb13dcbd68d.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011544.jpg"
+        "image": "assets/img/products/34ec0a1d3aba.webp"
       }
     ]
   },
@@ -2292,11 +2292,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011538.jpg"
+        "image": "assets/img/products/7588f919c893.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/05/6100573437484011547.jpg"
+        "image": "assets/img/products/b1fd7185689e.webp"
       }
     ]
   },
@@ -2322,11 +2322,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM.jpeg"
+        "image": "assets/img/products/2367af63038a.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+        "image": "assets/img/products/0d0aa972fd62.webp"
       }
     ]
   },
@@ -2352,11 +2352,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.24-PM-1.jpeg"
+        "image": "assets/img/products/231d706b0836.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+        "image": "assets/img/products/0d0aa972fd62.webp"
       }
     ]
   },
@@ -2382,11 +2382,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.25-PM.jpeg"
+        "image": "assets/img/products/edfe55ffb22a.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+        "image": "assets/img/products/0d0aa972fd62.webp"
       }
     ]
   },
@@ -2412,11 +2412,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-11-at-11.08.25-PM-1.jpeg"
+        "image": "assets/img/products/6249125847f8.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+        "image": "assets/img/products/0d0aa972fd62.webp"
       }
     ]
   },
@@ -2442,11 +2442,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Milk-Grey-Athletic-Track-Pants-Display.png"
+        "image": "assets/img/products/3708f19f89dc.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Premium-4-Way-Lycra-Pants-Size-Chart.png"
+        "image": "assets/img/products/0d0aa972fd62.webp"
       }
     ]
   },
@@ -2472,11 +2472,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM.jpeg"
+        "image": "assets/img/products/4b9dc740a5b3.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+        "image": "assets/img/products/a326fbc5c41c.webp"
       }
     ]
   },
@@ -2502,11 +2502,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-3.jpeg"
+        "image": "assets/img/products/a79f4a35ae51.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+        "image": "assets/img/products/f4d7b04d2272.webp"
       }
     ]
   },
@@ -2532,11 +2532,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.17-PM.jpeg"
+        "image": "assets/img/products/937fe9fad76b.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+        "image": "assets/img/products/f4d7b04d2272.webp"
       }
     ]
   },
@@ -2562,11 +2562,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM.jpeg"
+        "image": "assets/img/products/a0d55a10c353.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+        "image": "assets/img/products/f4d7b04d2272.webp"
       }
     ]
   },
@@ -2592,11 +2592,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-1.jpeg"
+        "image": "assets/img/products/a693f48805ab.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+        "image": "assets/img/products/f4d7b04d2272.webp"
       }
     ]
   },
@@ -2622,11 +2622,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-26-at-10.00.18-PM-2.jpeg"
+        "image": "assets/img/products/75750eab40d3.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Popcorn-Track-Pants-Size-Chart.png"
+        "image": "assets/img/products/f4d7b04d2272.webp"
       }
     ]
   },
@@ -2652,11 +2652,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+        "image": "assets/img/products/399bbc048371.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+        "image": "assets/img/products/90da0d8c2c0c.webp"
       }
     ]
   },
@@ -2682,11 +2682,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0000.jpg"
+        "image": "assets/img/products/399bbc048371.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+        "image": "assets/img/products/90da0d8c2c0c.webp"
       }
     ]
   },
@@ -2712,11 +2712,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/IMG-20260927-WA0001-1.jpg"
+        "image": "assets/img/products/4ae713754c23.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/09/ChatGPT-Image-Sep-27-2026-12_46_50-PM.png"
+        "image": "assets/img/products/90da0d8c2c0c.webp"
       }
     ]
   },
@@ -2742,11 +2742,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM.jpeg"
+        "image": "assets/img/products/4b9dc740a5b3.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+        "image": "assets/img/products/a326fbc5c41c.webp"
       }
     ]
   },
@@ -2772,11 +2772,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.24-AM.jpeg"
+        "image": "assets/img/products/4b979f72fa88.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+        "image": "assets/img/products/a326fbc5c41c.webp"
       }
     ]
   },
@@ -2802,11 +2802,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.25-AM-2.jpeg"
+        "image": "assets/img/products/21586facd221.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+        "image": "assets/img/products/a326fbc5c41c.webp"
       }
     ]
   },
@@ -2832,11 +2832,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-13-at-6.55.26-AM.jpeg"
+        "image": "assets/img/products/1a07045c6ec8.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Cargo-Jogger-Pants-Size-Guide.png"
+        "image": "assets/img/products/a326fbc5c41c.webp"
       }
     ]
   },
@@ -2861,11 +2861,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+        "image": "assets/img/products/eb8992b97e6c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   },
@@ -2890,11 +2890,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
+        "image": "assets/img/products/0516c090aebe.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   },
@@ -2919,11 +2919,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.01-AM.jpeg"
+        "image": "assets/img/products/d8aba5e6d7bd.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   },
@@ -2948,11 +2948,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+        "image": "assets/img/products/0007174bc156.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Mens-Shorts-Size-Chart-Infographic.png"
+        "image": "assets/img/products/689dbb2db7e2.webp"
       }
     ]
   },
@@ -2977,11 +2977,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/WhatsApp-Image-2026-11-22-at-8.42.23-AM-2.jpeg"
+        "image": "assets/img/products/0007174bc156.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/11/Mens-Shorts-Size-Chart-Infographic.png"
+        "image": "assets/img/products/689dbb2db7e2.webp"
       }
     ]
   },
@@ -3006,11 +3006,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/ChatGPT-Image-Aug-21-2026-07_19_05-AM.png"
+        "image": "assets/img/products/eb8992b97e6c.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   },
@@ -3035,11 +3035,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM.jpeg"
+        "image": "assets/img/products/0516c090aebe.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   },
@@ -3064,11 +3064,11 @@ const DEFAULT_PRODUCTS = [
     "variants": [
       {
         "color": "Primary",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.01-AM.jpeg"
+        "image": "assets/img/products/d8aba5e6d7bd.webp"
       },
       {
         "color": "Style 2",
-        "image": "https://www.supercollections.in/wp-content/uploads/2026/08/WhatsApp-Image-2026-08-21-at-6.21.02-AM-2.jpeg"
+        "image": "assets/img/products/bcf8bfd0dfc2.webp"
       }
     ]
   }
@@ -3082,10 +3082,10 @@ const DEFAULT_COUPONS = [
 
 // LocalStorage Backend Layer (until WordPress + WooCommerce Phase 2)
 const DB_KEYS = {
-  HERO: "sc_hero_slides_v2",
-  CATEGORIES: "sc_categories_v2",
-  PRODUCTS: "sc_products_v2",
-  COUPONS: "sc_coupons_v2",
+  HERO: "sc_hero_slides_v3",
+  CATEGORIES: "sc_categories_v3",
+  PRODUCTS: "sc_products_v3",
+  COUPONS: "sc_coupons_v3",
   ORDERS: "sc_orders_v1"
 };
 
