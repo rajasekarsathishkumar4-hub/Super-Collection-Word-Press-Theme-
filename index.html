@@ -248,23 +248,29 @@
     <section class="category-page-view hidden" id="categoryPageView">
       <div class="container">
         <div class="cat-page-topbar">
-          <button class="back-pill-btn" id="catPageBackBtn">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <button class="icon-btn" id="catPageBackBtn" aria-label="Go back">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
               <polyline points="15 18 9 12 15 6" />
             </svg>
-            <span>Back</span>
           </button>
           <div class="cat-page-heading-wrap">
             <h2 class="section-title" id="shopSectionTitle">Shirts</h2>
-            <p class="section-sub" id="shopProductCount">Showing products</p>
+            <p class="section-sub hidden" id="shopProductCount"></p>
           </div>
           <div class="sort-wrap">
-            <select id="sortSelect" aria-label="Sort products">
-              <option value="featured">Featured</option>
-              <option value="price-low">Price: Low to High</option>
-              <option value="price-high">Price: High to Low</option>
-              <option value="rating">Top Rated</option>
-            </select>
+            <button class="icon-btn" id="filterToggleBtn" aria-label="Sort and filter products">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="4" y1="6" x2="20" y2="6" />
+                <line x1="7" y1="12" x2="17" y2="12" />
+                <line x1="10" y1="18" x2="14" y2="18" />
+              </svg>
+            </button>
+            <div class="sort-popover hidden" id="sortPopover">
+              <button class="sort-option active" data-sort="featured">Featured</button>
+              <button class="sort-option" data-sort="price-low">Price: Low to High</button>
+              <button class="sort-option" data-sort="price-high">Price: High to Low</button>
+              <button class="sort-option" data-sort="rating">Top Rated</button>
+            </div>
           </div>
         </div>
 

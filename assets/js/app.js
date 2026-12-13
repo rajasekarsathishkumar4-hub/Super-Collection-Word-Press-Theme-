@@ -35,12 +35,12 @@ const subcategoryCardsGrid = document.getElementById("subcategoryCardsGrid");
 
 const catPageTopbar = document.querySelector(".cat-page-topbar");
 const shopSectionTitle = document.getElementById("shopSectionTitle");
-const shopProductCount = document.getElementById("shopProductCount");
 const productGrid = document.getElementById("productGrid");
 const emptyState = document.getElementById("emptyState");
 const clearFiltersBtn = document.getElementById("clearFiltersBtn");
-const sortSelect = document.getElementById("sortSelect");
-const sortWrap = sortSelect.closest(".sort-wrap");
+const filterToggleBtn = document.getElementById("filterToggleBtn");
+const sortPopover = document.getElementById("sortPopover");
+const sortWrap = filterToggleBtn.closest(".sort-wrap");
 
 const searchInput = document.getElementById("searchInput");
 const mobileSearchInput = document.getElementById("mobileSearchInput");
@@ -199,31 +199,31 @@ function resetAutoSwipe() {
   startAutoSwipe();
 }
 
-function updateHeroSlider() {
+function updateHeroSlider(dragProgress = 0) {
   const total = HERO_SLIDES.length;
   const isDesktop = window.innerWidth >= 768;
-  const stepX = isDesktop ? 135 : 78;
+  const stepX = isDesktop ? 135 : 82;
   const cards = fannedTrack.querySelectorAll(".fanned-card");
   const dots = heroDots.querySelectorAll(".slider-dot");
 
   cards.forEach((card, idx) => {
-    let offset = idx - state.heroIndex;
+    let offset = idx - state.heroIndex + dragProgress;
     if (offset > total / 2) offset -= total;
     if (offset < -total / 2) offset += total;
 
     const abs = Math.abs(offset);
     const scale = Math.max(0.72, 1 - abs * 0.085);
     const translateX = offset * stepX;
-    const zIndex = 20 - abs;
-    const opacity = abs > 3 ? 0 : 1 - abs * 0.08;
-    const brightness = abs === 0 ? 1 : Math.max(0.84, 1 - abs * 0.05);
+    const zIndex = Math.round(20 - abs);
+    const opacity = abs > 3.2 ? 0 : Math.max(0, 1 - abs * 0.08);
+    const brightness = abs < 0.2 ? 1 : Math.max(0.84, 1 - abs * 0.05);
 
     card.style.transform = `translateX(${translateX}px) scale(${scale})`;
     card.style.zIndex = zIndex;
     card.style.opacity = opacity;
     card.style.filter = `brightness(${brightness})`;
     card.style.pointerEvents = abs > 3 ? "none" : "auto";
-    card.classList.toggle("is-active", abs === 0);
+    card.classList.toggle("is-active", abs < 0.45);
   });
 
   dots.forEach((dot, idx) => {
@@ -245,42 +245,51 @@ heroNextBtn.addEventListener("click", (e) => {
   resetAutoSwipe();
 });
 
-// Unified Pointer Swipe (Works for BOTH Touch on Mobile & Mouse Drag on PC)
+// Real-Time Smooth Pointer Swipe (60fps finger/mouse tracking)
 let pointerDown = false;
 let pointerStartX = 0;
+let lastDragDeltaX = 0;
 
 fannedSliderWrapper.addEventListener("pointerdown", (e) => {
   if (e.target.closest(".slider-arrow") || e.target.closest(".fanned-bag-btn")) return;
   pointerDown = true;
   didSwipeDrag = false;
   pointerStartX = e.clientX;
+  lastDragDeltaX = 0;
   fannedSliderWrapper.classList.add("is-dragging");
+  fannedTrack.querySelectorAll(".fanned-card").forEach((c) => c.classList.add("no-transition"));
 });
 
 window.addEventListener("pointermove", (e) => {
   if (!pointerDown) return;
-  if (Math.abs(e.clientX - pointerStartX) > 10) {
+  lastDragDeltaX = e.clientX - pointerStartX;
+  if (Math.abs(lastDragDeltaX) > 6) {
     didSwipeDrag = true;
   }
+  const stepX = window.innerWidth >= 768 ? 135 : 82;
+  const dragProgress = Math.max(-1.4, Math.min(1.4, lastDragDeltaX / stepX));
+  updateHeroSlider(dragProgress);
 });
 
-window.addEventListener("pointerup", (e) => {
+function finishSwipe() {
   if (!pointerDown) return;
   pointerDown = false;
   fannedSliderWrapper.classList.remove("is-dragging");
-  const diff = e.clientX - pointerStartX;
-  if (Math.abs(diff) > 38) {
-    if (diff < 0) {
-      state.heroIndex = (state.heroIndex + 1) % HERO_SLIDES.length;
-    } else {
-      state.heroIndex = (state.heroIndex - 1 + HERO_SLIDES.length) % HERO_SLIDES.length;
-    }
-    updateHeroSlider();
+  fannedTrack.querySelectorAll(".fanned-card").forEach((c) => c.classList.remove("no-transition"));
+
+  if (Math.abs(lastDragDeltaX) > 32) {
+    const steps = lastDragDeltaX < 0 ? 1 : -1;
+    state.heroIndex = (state.heroIndex + steps + HERO_SLIDES.length) % HERO_SLIDES.length;
   }
+  updateHeroSlider(0);
+  lastDragDeltaX = 0;
   setTimeout(() => {
     didSwipeDrag = false;
   }, 60);
-});
+}
+
+window.addEventListener("pointerup", finishSwipe);
+window.addEventListener("pointercancel", finishSwipe);
 
 window.addEventListener("resize", updateHeroSlider);
 
@@ -390,17 +399,16 @@ function openCategoryPage(catId, fromPop = false) {
   featuresSection.classList.add("hidden");
   categoryPageView.classList.remove("hidden");
 
-  // Level 2: Centered Category Name only (no "Choose from 4 styles")
+  // Level 2: Centered Category Name only
   const cat = CATEGORIES.find((c) => c.id === catId);
   shopSectionTitle.textContent = cat ? cat.name : "Category";
-  shopProductCount.classList.add("hidden");
   catPageTopbar.classList.add("is-subcat-only");
-  catPageBackBtn.querySelector("span").textContent = "Back";
 
   subcategoryCardsGrid.classList.remove("hidden");
   productGrid.classList.add("hidden");
   emptyState.classList.add("hidden");
   sortWrap.classList.add("hidden");
+  sortPopover.classList.add("hidden");
 
   renderSubcategoryCards(catId);
   if (!fromPop) {
@@ -412,20 +420,18 @@ function openCategoryPage(catId, fromPop = false) {
 function openSubcategoryPage(subId, fromPop = false) {
   state.activeSubcategory = subId;
   state.viewMode = "category";
-  const cat = CATEGORIES.find((c) => c.id === state.activeCategory);
 
   heroSection.classList.add("hidden");
   categoriesSection.classList.add("hidden");
   featuresSection.classList.add("hidden");
   categoryPageView.classList.remove("hidden");
 
-  // Level 3: Inside Sub-Category -> show Products Grid
+  // Level 3: Inside Sub-Category -> Centered Sub-category Name + Filter Icon
   catPageTopbar.classList.remove("is-subcat-only");
-  shopProductCount.classList.remove("hidden");
-  catPageBackBtn.querySelector("span").textContent = cat ? `Back to ${cat.name}` : "Back";
   subcategoryCardsGrid.classList.add("hidden");
   productGrid.classList.remove("hidden");
   sortWrap.classList.remove("hidden");
+  sortPopover.classList.add("hidden");
 
   renderProducts();
   if (!fromPop) {
@@ -442,11 +448,10 @@ function openSearchOrFavoritesPage(fromPop = false) {
   categoryPageView.classList.remove("hidden");
 
   catPageTopbar.classList.remove("is-subcat-only");
-  shopProductCount.classList.remove("hidden");
-  catPageBackBtn.querySelector("span").textContent = "Back";
   subcategoryCardsGrid.classList.add("hidden");
   productGrid.classList.remove("hidden");
   sortWrap.classList.remove("hidden");
+  sortPopover.classList.add("hidden");
   renderProducts();
 
   if (!fromPop) {
@@ -552,7 +557,6 @@ function renderProducts() {
     shopSectionTitle.textContent = "Products";
   }
 
-  shopProductCount.textContent = `Showing ${items.length} ${items.length === 1 ? "product" : "products"}`;
   productGrid.innerHTML = "";
 
   if (items.length === 0) {
@@ -611,9 +615,25 @@ function renderProducts() {
   });
 }
 
-sortSelect.addEventListener("change", (e) => {
-  state.sortBy = e.target.value;
-  renderProducts();
+filterToggleBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  sortPopover.classList.toggle("hidden");
+});
+
+sortPopover.querySelectorAll(".sort-option").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    sortPopover.querySelectorAll(".sort-option").forEach((b) => b.classList.remove("active"));
+    btn.classList.add("active");
+    state.sortBy = btn.dataset.sort;
+    sortPopover.classList.add("hidden");
+    renderProducts();
+  });
+});
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".sort-wrap")) {
+    sortPopover.classList.add("hidden");
+  }
 });
 
 function handleSearch(val) {

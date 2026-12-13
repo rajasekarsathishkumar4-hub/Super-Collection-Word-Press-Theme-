@@ -1,6 +1,6 @@
 /**
  * Super Collections — Storefront Data
- * Structured for easy migration to WordPress + WooCommerce categories & products.
+ * 6 Main Categories, 22 Sub-Categories, 6 Individual Products per Sub-Category (132 Products)
  */
 
 const HERO_SLIDES = [
@@ -73,351 +73,336 @@ const CATEGORIES = [
   {
     id: "shirts",
     name: "Shirts",
-    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "party-wear-shirts", name: "Party Wear Shirts", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=300&q=80" },
-      { id: "lycra-shirts", name: "Lycra Shirts", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=300&q=80" },
-      { id: "formal-shirts", name: "Formal Shirts", image: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=300&q=80" },
-      { id: "casual-shirts", name: "Casual Shirts", image: "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=300&q=80" }
+      { id: "party-wear-shirts", name: "Party Wear Shirts", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=500&q=80" },
+      { id: "lycra-shirts", name: "Lycra Shirts", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=500&q=80" },
+      { id: "formal-shirts", name: "Formal Shirts", image: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=500&q=80" },
+      { id: "casual-shirts", name: "Casual Shirts", image: "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=500&q=80" }
     ]
   },
   {
     id: "pants",
     name: "Pants",
-    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "jeans", name: "Denim Jeans", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=300&q=80" },
-      { id: "chinos", name: "Slim Chinos", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=300&q=80" },
-      { id: "cargo-pants", name: "Cargo Pants", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=300&q=80" },
-      { id: "formal-trousers", name: "Formal Trousers", image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=300&q=80" }
+      { id: "jeans", name: "Denim Jeans", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=500&q=80" },
+      { id: "chinos", name: "Slim Chinos", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=500&q=80" },
+      { id: "cargo-pants", name: "Cargo Pants", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=500&q=80" },
+      { id: "formal-trousers", name: "Formal Trousers", image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=500&q=80" }
     ]
   },
   {
     id: "tshirts",
     name: "T-Shirts",
-    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "oversize-tees", name: "Oversize T-Shirts", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=300&q=80" },
-      { id: "polo-tees", name: "Polo T-Shirts", image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=300&q=80" },
-      { id: "round-neck", name: "Round Neck Tees", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=300&q=80" },
-      { id: "printed-tees", name: "Graphic Printed", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=300&q=80" }
+      { id: "oversize-tees", name: "Oversize T-Shirts", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=500&q=80" },
+      { id: "polo-tees", name: "Polo T-Shirts", image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=500&q=80" },
+      { id: "round-neck", name: "Round Neck Tees", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=500&q=80" },
+      { id: "printed-tees", name: "Graphic Printed", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=500&q=80" }
     ]
   },
   {
     id: "trackpants",
     name: "Track Pants",
-    image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "joggers", name: "Cuffed Joggers", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=300&q=80" },
-      { id: "lycra-tracks", name: "4-Way Lycra Tracks", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=300&q=80" },
-      { id: "slim-tracks", name: "Slim Fit Tracks", image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=300&q=80" }
+      { id: "joggers", name: "Cuffed Joggers", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=500&q=80" },
+      { id: "lycra-tracks", name: "4-Way Lycra Tracks", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=500&q=80" },
+      { id: "slim-tracks", name: "Slim Fit Tracks", image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=500&q=80" }
     ]
   },
   {
     id: "hoodies",
     name: "Hoodies",
-    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "oversize-hoodies", name: "Oversize Hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=300&q=80" },
-      { id: "zip-hoodies", name: "Zip Up Hoodies", image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=300&q=80" },
-      { id: "pullover-hoodies", name: "Pullover Hoodies", image: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=300&q=80" },
-      { id: "printed-hoodies", name: "Graphic Hoodies", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=300&q=80" }
+      { id: "oversize-hoodies", name: "Oversize Hoodies", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=500&q=80" },
+      { id: "zip-hoodies", name: "Zip Up Hoodies", image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=500&q=80" },
+      { id: "pullover-hoodies", name: "Pullover Hoodies", image: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=500&q=80" },
+      { id: "printed-hoodies", name: "Graphic Hoodies", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=500&q=80" }
     ]
   },
   {
     id: "shorts",
     name: "Shorts",
-    image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=300&q=80",
+    image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=500&q=80",
     subcategories: [
-      { id: "cotton-shorts", name: "Cotton Chino Shorts", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=300&q=80" },
-      { id: "denim-shorts", name: "Denim Shorts", image: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=300&q=80" },
-      { id: "sports-shorts", name: "Sports & Gym Shorts", image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=300&q=80" }
+      { id: "cotton-shorts", name: "Cotton Chino Shorts", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=500&q=80" },
+      { id: "denim-shorts", name: "Denim Shorts", image: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=500&q=80" },
+      { id: "sports-shorts", name: "Sports & Gym Shorts", image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=500&q=80" }
     ]
   }
 ];
 
-const PRODUCTS = [
-  // SHIRTS
-  {
-    id: "p1",
-    name: "Midnight Satin Party Shirt",
-    category: "shirts",
-    subcategory: "party-wear-shirts",
-    subcategoryLabel: "Party Wear Shirts",
-    price: 1199,
-    mrp: 1799,
-    rating: 4.9,
-    reviews: 184,
-    tag: "NEW",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Silky-smooth stretch satin blend tailored for evening parties and celebrations. Crisp collar with a subtle sheen.",
-    variants: [
-      { color: "Ivory White", image: "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80" },
-      { color: "Jet Black", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80" },
-      { color: "Slate Blue", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p2",
-    name: "FlexFit Lycra Stretch Shirt",
-    category: "shirts",
-    subcategory: "lycra-shirts",
-    subcategoryLabel: "Lycra Shirts",
-    price: 899,
-    mrp: 1399,
-    rating: 4.8,
-    reviews: 210,
-    tag: "BESTSELLER",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "4-way stretch breathable Lycra cotton shirt that moves with you all day without wrinkling.",
-    variants: [
-      { color: "Ocean Blue", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80" },
-      { color: "Charcoal", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p3",
-    name: "Executive Crisp Formal Shirt",
-    category: "shirts",
-    subcategory: "formal-shirts",
-    subcategoryLabel: "Formal Shirts",
-    price: 949,
-    mrp: 1499,
-    rating: 4.7,
-    reviews: 142,
-    tag: "",
-    sizes: ["M", "L", "XL", "XXL"],
-    description: "100% Giza cotton formal shirt with structured collar and clean french placket for office & meetings.",
-    variants: [
-      { color: "Classic White", image: "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80" },
-      { color: "Sky Blue", image: "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p4",
-    name: "Urban Linen Casual Shirt",
-    category: "shirts",
-    subcategory: "casual-shirts",
-    subcategoryLabel: "Casual Shirts",
-    price: 799,
-    mrp: 1299,
-    rating: 4.8,
-    reviews: 96,
-    tag: "SUMMER",
-    sizes: ["S", "M", "L", "XL"],
-    description: "Lightweight cotton-linen casual shirt with relaxed cuffs, ideal for weekend outings.",
-    variants: [
-      { color: "Sand Beige", image: "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=700&q=80" },
-      { color: "Olive", image: "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
+// Curated individual image pools per category
+const IMG_POOLS = {
+  shirts: [
+    "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1620012253295-c15cc3e65df4?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1588359348347-9bc6cbbb689e?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1563630423918-b58f07336ac9?auto=format&fit=crop&w=700&q=80"
+  ],
+  pants: [
+    "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1584865288642-42078afe6942?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80"
+  ],
+  tshirts: [
+    "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1529374255404-311a2a4f1fd9?auto=format&fit=crop&w=700&q=80"
+  ],
+  trackpants: [
+    "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1580906853203-f493dc9ab29f?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?auto=format&fit=crop&w=700&q=80"
+  ],
+  hoodies: [
+    "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1542327897-d73f4005b533?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=700&q=80"
+  ],
+  shorts: [
+    "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1598554747436-c9293d6a588f?auto=format&fit=crop&w=700&q=80",
+    "https://images.unsplash.com/photo-1562157873-818bc0726f68?auto=format&fit=crop&w=700&q=80"
+  ]
+};
 
-  // PANTS
-  {
-    id: "p5",
-    name: "Slim Tapered Stretch Chinos",
-    category: "pants",
-    subcategory: "chinos",
-    subcategoryLabel: "Slim Chinos",
-    price: 1149,
-    mrp: 1699,
-    rating: 4.8,
-    reviews: 165,
-    tag: "TRENDING",
-    sizes: ["30", "32", "34", "36"],
-    description: "Soft-washed twill chinos with 2% elastane for effortless stretch and a sharp tapered leg.",
-    variants: [
-      { color: "Khaki", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80" },
-      { color: "Navy", image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p6",
-    name: "6-Pocket Utility Cargo Pants",
-    category: "pants",
-    subcategory: "cargo-pants",
-    subcategoryLabel: "Cargo Pants",
-    price: 1299,
-    mrp: 1899,
-    rating: 4.7,
-    reviews: 118,
-    tag: "NEW",
-    sizes: ["30", "32", "34", "36"],
-    description: "Heavy-duty ripstop cotton cargos with gusseted flap pockets and relaxed street fit.",
-    variants: [
-      { color: "Olive", image: "https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=80" },
-      { color: "Stone", image: "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p7",
-    name: "Vintage Wash Denim Jeans",
-    category: "pants",
-    subcategory: "jeans",
-    subcategoryLabel: "Denim Jeans",
-    price: 1399,
-    mrp: 2199,
-    rating: 4.9,
-    reviews: 274,
-    tag: "BESTSELLER",
-    sizes: ["30", "32", "34", "36"],
-    description: "Classic mid-rise stretch denim with subtle whiskering and reinforced stitching.",
-    variants: [
-      { color: "Indigo", image: "https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80" },
-      { color: "Dark Blue", image: "https://images.unsplash.com/photo-1506629082955-511b1aa562c8?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
+const SUBCATEGORY_PRODUCT_TEMPLATES = {
+  "party-wear-shirts": [
+    { name: "Midnight Satin Party Shirt", price: 1199, tag: "NEW" },
+    { name: "Velvet Sheen Club Shirt", price: 1299, tag: "TRENDING" },
+    { name: "Metallic Weave Evening Shirt", price: 1349, tag: "" },
+    { name: "Slim Silk-Blend Party Shirt", price: 1149, tag: "BESTSELLER" },
+    { name: "Mandarin Collar Cocktail Shirt", price: 1099, tag: "" },
+    { name: "Wine Textured Celebration Shirt", price: 1249, tag: "NEW" }
+  ],
+  "lycra-shirts": [
+    { name: "FlexFit 4-Way Lycra Shirt", price: 899, tag: "BESTSELLER" },
+    { name: "Wrinkle-Free Stretch Shirt", price: 949, tag: "NEW" },
+    { name: "Solid Navy Lycra Slim Shirt", price: 849, tag: "" },
+    { name: "Charcoal Comfort Stretch Shirt", price: 999, tag: "TRENDING" },
+    { name: "Olive Micro-Dot Lycra Shirt", price: 899, tag: "" },
+    { name: "Ice Blue Active Lycra Shirt", price: 929, tag: "" }
+  ],
+  "formal-shirts": [
+    { name: "Executive Crisp White Shirt", price: 949, tag: "BESTSELLER" },
+    { name: "Giza Cotton Sky Blue Formal", price: 999, tag: "" },
+    { name: "Oxford Pinstripe Office Shirt", price: 1099, tag: "NEW" },
+    { name: "French Placket Tailored Shirt", price: 1049, tag: "" },
+    { name: "Classic Checkered Formal Shirt", price: 899, tag: "" },
+    { name: "Slate Grey Boardroom Shirt", price: 979, tag: "TRENDING" }
+  ],
+  "casual-shirts": [
+    { name: "Urban Linen Sand Shirt", price: 799, tag: "SUMMER" },
+    { name: "Washed Denim Casual Shirt", price: 999, tag: "NEW" },
+    { name: "Resort Leaf Printed Shirt", price: 849, tag: "TRENDING" },
+    { name: "Soft Flannel Check Shirt", price: 949, tag: "" },
+    { name: "Mandarin Chambray Casual", price: 829, tag: "" },
+    { name: "Relaxed Cuban Collar Shirt", price: 879, tag: "BESTSELLER" }
+  ],
+  "jeans": [
+    { name: "Vintage Wash Slim Jeans", price: 1399, tag: "BESTSELLER" },
+    { name: "Jet Black Stretch Denim", price: 1299, tag: "NEW" },
+    { name: "Mid-Blue Tapered Jeans", price: 1349, tag: "" },
+    { name: "Ice Blue Distressed Denim", price: 1499, tag: "TRENDING" },
+    { name: "Raw Indigo Straight Jeans", price: 1449, tag: "" },
+    { name: "Charcoal Whiskered Denim", price: 1399, tag: "" }
+  ],
+  "chinos": [
+    { name: "Slim Tapered Khaki Chinos", price: 1149, tag: "TRENDING" },
+    { name: "Navy Stretch Twill Chinos", price: 1199, tag: "BESTSELLER" },
+    { name: "Olive Everyday Smart Chinos", price: 1099, tag: "" },
+    { name: "Stone Beige Soft Chinos", price: 1149, tag: "NEW" },
+    { name: "Charcoal Pleated Chinos", price: 1249, tag: "" },
+    { name: "Sand Ankle-Fit Chinos", price: 1099, tag: "" }
+  ],
+  "cargo-pants": [
+    { name: "6-Pocket Utility Olive Cargo", price: 1299, tag: "NEW" },
+    { name: "Black Ripstop Street Cargo", price: 1349, tag: "TRENDING" },
+    { name: "Sand Baggy Parachute Cargo", price: 1399, tag: "" },
+    { name: "Cuffed Jogger Cargo Pant", price: 1199, tag: "BESTSELLER" },
+    { name: "Slate Tactical Flap Cargo", price: 1299, tag: "" },
+    { name: "Khaki Relaxed Fit Cargo", price: 1249, tag: "" }
+  ],
+  "formal-trousers": [
+    { name: "Classic Black Formal Trouser", price: 1199, tag: "BESTSELLER" },
+    { name: "Charcoal Wool-Blend Trouser", price: 1399, tag: "NEW" },
+    { name: "Navy Slim Office Trouser", price: 1249, tag: "" },
+    { name: "Pinstripe Tailored Trouser", price: 1349, tag: "TRENDING" },
+    { name: "Ash Grey Pleated Trouser", price: 1299, tag: "" },
+    { name: "Espresso Stretch Formal Pant", price: 1199, tag: "" }
+  ],
+  "oversize-tees": [
+    { name: "240GSM Drop-Shoulder Tee", price: 599, tag: "NEW" },
+    { name: "Boxy Acid-Wash Oversize Tee", price: 699, tag: "TRENDING" },
+    { name: "Cream Heavyweight Street Tee", price: 649, tag: "BESTSELLER" },
+    { name: "Sage Green Oversize Fit Tee", price: 599, tag: "" },
+    { name: "Back-Print Urban Oversize Tee", price: 749, tag: "NEW" },
+    { name: "Charcoal Terry Oversize Tee", price: 679, tag: "" }
+  ],
+  "polo-tees": [
+    { name: "Classic Pique Navy Polo", price: 699, tag: "BESTSELLER" },
+    { name: "Tipped Collar White Polo", price: 749, tag: "NEW" },
+    { name: "Zipper Neck Knit Polo", price: 849, tag: "TRENDING" },
+    { name: "Forest Green Cotton Polo", price: 699, tag: "" },
+    { name: "Striped Contrast Collar Polo", price: 799, tag: "" },
+    { name: "Maroon Soft-Touch Polo", price: 729, tag: "" }
+  ],
+  "round-neck": [
+    { name: "100% Supima Cotton Crew Tee", price: 499, tag: "BESTSELLER" },
+    { name: "Pure White Essential Tee", price: 449, tag: "" },
+    { name: "Jet Black Everyday Crew Tee", price: 449, tag: "" },
+    { name: "Heather Grey Soft-Wash Tee", price: 499, tag: "NEW" },
+    { name: "Olive Ribbed Neck Tee", price: 529, tag: "" },
+    { name: "Navy Stretch Jersey Tee", price: 499, tag: "" }
+  ],
+  "printed-tees": [
+    { name: "Retro Typographic Graphic Tee", price: 649, tag: "TRENDING" },
+    { name: "Minimalist Chest Emblem Tee", price: 599, tag: "NEW" },
+    { name: "Street Art Back-Print Tee", price: 699, tag: "BESTSELLER" },
+    { name: "Monochrome Abstract Tee", price: 629, tag: "" },
+    { name: "Vintage Motorsport Graphic Tee", price: 749, tag: "" },
+    { name: "Botanical Line-Art Tee", price: 649, tag: "" }
+  ],
+  "joggers": [
+    { name: "Urban Fleece Cuffed Joggers", price: 849, tag: "BESTSELLER" },
+    { name: "Olive Tapered Cotton Joggers", price: 899, tag: "NEW" },
+    { name: "Black Zip-Pocket Joggers", price: 949, tag: "TRENDING" },
+    { name: "Heather Grey Lounge Joggers", price: 799, tag: "" },
+    { name: "Navy Contrast Stripe Joggers", price: 879, tag: "" },
+    { name: "Stone Heavy Terry Joggers", price: 929, tag: "" }
+  ],
+  "lycra-tracks": [
+    { name: "4-Way Stretch Lycra Track", price: 749, tag: "ACTIVE" },
+    { name: "Quick-Dry Gym Lycra Track", price: 799, tag: "BESTSELLER" },
+    { name: "Reflective Trim Lycra Track", price: 849, tag: "NEW" },
+    { name: "Navy NS Lycra Travel Track", price: 729, tag: "" },
+    { name: "Charcoal Zip-Ankle Lycra", price: 829, tag: "" },
+    { name: "Black Pro-Flex Lycra Track", price: 779, tag: "" }
+  ],
+  "slim-tracks": [
+    { name: "Slim Fit Cotton Track Pant", price: 699, tag: "" },
+    { name: "Tapered Athleisure Track", price: 799, tag: "NEW" },
+    { name: "Side-Panel Mesh Track Pant", price: 749, tag: "TRENDING" },
+    { name: "Midnight Blue Slim Track", price: 729, tag: "" },
+    { name: "Ash Grey Everyday Track", price: 699, tag: "BESTSELLER" },
+    { name: "Olive Minimalist Slim Track", price: 759, tag: "" }
+  ],
+  "oversize-hoodies": [
+    { name: "320GSM Oatmeal Fleece Hoodie", price: 1299, tag: "BESTSELLER" },
+    { name: "Slate Blue Drop-Shoulder Hoodie", price: 1349, tag: "NEW" },
+    { name: "Jet Black Heavyweight Hoodie", price: 1299, tag: "TRENDING" },
+    { name: "Sage Olive Boxy Hoodie", price: 1399, tag: "" },
+    { name: "Washed Charcoal Street Hoodie", price: 1449, tag: "" },
+    { name: "Mocha Brown Oversize Hoodie", price: 1349, tag: "" }
+  ],
+  "zip-hoodies": [
+    { name: "Tech Interlock Zip-Up Hoodie", price: 1449, tag: "NEW" },
+    { name: "Classic Black Full-Zip Hoodie", price: 1299, tag: "BESTSELLER" },
+    { name: "Stone Grey Fleece Zip Hoodie", price: 1349, tag: "" },
+    { name: "Navy Athletic Zip Hoodie", price: 1399, tag: "TRENDING" },
+    { name: "Heather Ash Split-Zip Hoodie", price: 1249, tag: "" },
+    { name: "Olive Utility Zip Hoodie", price: 1429, tag: "" }
+  ],
+  "pullover-hoodies": [
+    { name: "Essential Cotton Pullover", price: 1099, tag: "BESTSELLER" },
+    { name: "Forest Green Cozy Pullover", price: 1149, tag: "" },
+    { name: "Cream Waffle-Knit Pullover", price: 1199, tag: "NEW" },
+    { name: "Navy Kangaroo-Pocket Hoodie", price: 1099, tag: "" },
+    { name: "Maroon Brushed Fleece Hoodie", price: 1149, tag: "" },
+    { name: "Steel Grey Everyday Pullover", price: 1049, tag: "" }
+  ],
+  "printed-hoodies": [
+    { name: "Mountain Graphic Fleece Hoodie", price: 1399, tag: "TRENDING" },
+    { name: "Tokyo Street Back-Print Hoodie", price: 1499, tag: "NEW" },
+    { name: "Minimalist Crest Logo Hoodie", price: 1299, tag: "BESTSELLER" },
+    { name: "Abstract Wave Print Hoodie", price: 1349, tag: "" },
+    { name: "Retro Varsity Patch Hoodie", price: 1449, tag: "" },
+    { name: "Monochrome Typo Hoodie", price: 1399, tag: "" }
+  ],
+  "cotton-shorts": [
+    { name: "Tailored Sand Chino Shorts", price: 649, tag: "SUMMER" },
+    { name: "Navy Stretch Cotton Shorts", price: 649, tag: "BESTSELLER" },
+    { name: "Olive Everyday Chino Shorts", price: 629, tag: "" },
+    { name: "White Resort Cotton Shorts", price: 679, tag: "NEW" },
+    { name: "Khaki Drawstring Shorts", price: 599, tag: "" },
+    { name: "Charcoal Twill Walking Shorts", price: 649, tag: "" }
+  ],
+  "denim-shorts": [
+    { name: "Vintage Blue Denim Shorts", price: 749, tag: "TRENDING" },
+    { name: "Raw-Hem Light Wash Shorts", price: 799, tag: "NEW" },
+    { name: "Jet Black Stretch Jean Shorts", price: 749, tag: "BESTSELLER" },
+    { name: "Distressed Indigo Denim Shorts", price: 829, tag: "" },
+    { name: "Classic Mid-Rise Jean Shorts", price: 699, tag: "" },
+    { name: "Grey Washed Denim Shorts", price: 749, tag: "" }
+  ],
+  "sports-shorts": [
+    { name: "Dry-Fit Graphite Gym Shorts", price: 549, tag: "ACTIVE" },
+    { name: "2-in-1 Compression Run Shorts", price: 699, tag: "NEW" },
+    { name: "Black Mesh-Panel Shorts", price: 529, tag: "BESTSELLER" },
+    { name: "Navy Quick-Dry Training Shorts", price: 549, tag: "" },
+    { name: "Zip-Pocket Tempo Shorts", price: 599, tag: "TRENDING" },
+    { name: "Slate Lightweight Court Shorts", price: 579, tag: "" }
+  ]
+};
 
-  // T-SHIRTS
-  {
-    id: "p8",
-    name: "Heavyweight Drop-Shoulder Tee",
-    category: "tshirts",
-    subcategory: "oversize-tees",
-    subcategoryLabel: "Oversize T-Shirts",
-    price: 599,
-    mrp: 999,
-    rating: 4.9,
-    reviews: 312,
-    tag: "NEW",
-    sizes: ["S", "M", "L", "XL"],
-    description: "240 GSM combed cotton oversized t-shirt with thick ribbed collar and boxy streetwear drape.",
-    variants: [
-      { color: "Off White", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" },
-      { color: "Heather Grey", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=700&q=80" },
-      { color: "Charcoal", image: "https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p9",
-    name: "Classic Pique Polo T-Shirt",
-    category: "tshirts",
-    subcategory: "polo-tees",
-    subcategoryLabel: "Polo T-Shirts",
-    price: 699,
-    mrp: 1099,
-    rating: 4.7,
-    reviews: 129,
-    tag: "",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Breathable honeycomb pique knit polo with contrast tipping on the collar.",
-    variants: [
-      { color: "Navy", image: "https://images.unsplash.com/photo-1586363104862-3a5e2ab60d99?auto=format&fit=crop&w=700&q=80" },
-      { color: "White", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
+const PRODUCTS = [];
 
-  // TRACK PANTS
-  {
-    id: "p10",
-    name: "4-Way Stretch Lycra Track Pant",
-    category: "trackpants",
-    subcategory: "lycra-tracks",
-    subcategoryLabel: "4-Way Lycra Tracks",
-    price: 749,
-    mrp: 1199,
-    rating: 4.8,
-    reviews: 198,
-    tag: "ACTIVE",
-    sizes: ["S", "M", "L", "XL", "XXL"],
-    description: "Ultra-flexible quick-dry Lycra track pant with zippered pockets for gym, travel, and daily wear.",
-    variants: [
-      { color: "Slate Black", image: "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?auto=format&fit=crop&w=700&q=80" },
-      { color: "Ash Grey", image: "https://images.unsplash.com/photo-1483721310020-03333e577078?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p11",
-    name: "Urban Fleece Cuffed Joggers",
-    category: "trackpants",
-    subcategory: "joggers",
-    subcategoryLabel: "Cuffed Joggers",
-    price: 849,
-    mrp: 1299,
-    rating: 4.7,
-    reviews: 87,
-    tag: "",
-    sizes: ["M", "L", "XL"],
-    description: "Soft brushed cotton-fleece joggers with elastic ankle cuffs and drawstring waist.",
-    variants: [
-      { color: "Heather Charcoal", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
+CATEGORIES.forEach((cat) => {
+  const pool = IMG_POOLS[cat.id] || [];
+  const defaultSizes = cat.id === "pants" || cat.id === "shorts" ? ["30", "32", "34", "36"] : ["S", "M", "L", "XL", "XXL"];
 
-  // HOODIES (Reference Image 2 Hero)
-  {
-    id: "p12",
-    name: "Oversize Fleece Hoodie",
-    category: "hoodies",
-    subcategory: "oversize-hoodies",
-    subcategoryLabel: "Oversize Hoodies",
-    price: 1299,
-    mrp: 1999,
-    rating: 4.8,
-    reviews: 256,
-    tag: "BESTSELLER",
-    sizes: ["S", "M", "L", "XL"],
-    description: "320 GSM super-soft brushed fleece hoodie with double-lined hood, kangaroo pocket, and relaxed drop shoulders.",
-    variants: [
-      { color: "Oatmeal Cream", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" },
-      { color: "Slate Blue", image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80" },
-      { color: "Jet Black", image: "https://images.unsplash.com/photo-1509942774463-acf339cf87d5?auto=format&fit=crop&w=700&q=80" },
-      { color: "Sage Olive", image: "https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p13",
-    name: "Tech Zip-Up Hoodie",
-    category: "hoodies",
-    subcategory: "zip-hoodies",
-    subcategoryLabel: "Zip Up Hoodies",
-    price: 1449,
-    mrp: 2199,
-    rating: 4.7,
-    reviews: 118,
-    tag: "NEW",
-    sizes: ["M", "L", "XL", "XXL"],
-    description: "Clean full-zip hoodie with matte metal zipper and structured interlock knit fabric.",
-    variants: [
-      { color: "Midnight Black", image: "https://images.unsplash.com/photo-1578768079052-aa76e52ff62e?auto=format&fit=crop&w=700&q=80" },
-      { color: "Stone", image: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
+  cat.subcategories.forEach((sub, subIdx) => {
+    const items = SUBCATEGORY_PRODUCT_TEMPLATES[sub.id] || [];
+    items.forEach((item, idx) => {
+      const img1 = pool[(subIdx * 2 + idx) % pool.length];
+      const img2 = pool[(subIdx * 2 + idx + 1) % pool.length];
+      const img3 = pool[(subIdx * 2 + idx + 2) % pool.length];
 
-  // SHORTS
-  {
-    id: "p14",
-    name: "Tailored Cotton Chino Shorts",
-    category: "shorts",
-    subcategory: "cotton-shorts",
-    subcategoryLabel: "Cotton Chino Shorts",
-    price: 649,
-    mrp: 999,
-    rating: 4.8,
-    reviews: 134,
-    tag: "SUMMER",
-    sizes: ["30", "32", "34", "36"],
-    description: "Above-the-knee stretch cotton shorts built for warm weather comfort and clean styling.",
-    variants: [
-      { color: "Sand", image: "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?auto=format&fit=crop&w=700&q=80" },
-      { color: "Denim Blue", image: "https://images.unsplash.com/photo-1565084888279-aca607ecce0c?auto=format&fit=crop&w=700&q=80" }
-    ]
-  },
-  {
-    id: "p15",
-    name: "Dry-Fit Gym & Sports Shorts",
-    category: "shorts",
-    subcategory: "sports-shorts",
-    subcategoryLabel: "Sports & Gym Shorts",
-    price: 549,
-    mrp: 899,
-    rating: 4.7,
-    reviews: 92,
-    tag: "",
-    sizes: ["S", "M", "L", "XL"],
-    description: "Moisture-wicking athletic shorts with side mesh panels and secure zip pocket.",
-    variants: [
-      { color: "Graphite", image: "https://images.unsplash.com/photo-1539185441755-769473a23570?auto=format&fit=crop&w=700&q=80" }
-    ]
-  }
-];
+      PRODUCTS.push({
+        id: `${sub.id}-${idx + 1}`,
+        name: item.name,
+        category: cat.id,
+        subcategory: sub.id,
+        subcategoryLabel: sub.name,
+        price: item.price,
+        mrp: item.price + 500,
+        rating: Number((4.6 + ((idx + subIdx) % 4) * 0.1).toFixed(1)),
+        reviews: 78 + ((idx * 37 + subIdx * 23) % 210),
+        tag: item.tag,
+        sizes: defaultSizes,
+        description: `Crafted for comfort and style in our ${sub.name} collection. Premium breathable fabric with tailored Super Collections fit.`,
+        variants: [
+          { color: "Primary", image: img1 },
+          { color: "Slate", image: img2 },
+          { color: "Classic", image: img3 }
+        ]
+      });
+    });
+  });
+});
