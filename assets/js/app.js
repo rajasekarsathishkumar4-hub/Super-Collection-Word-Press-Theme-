@@ -217,13 +217,12 @@ function renderHeroFrame() {
     const translateZ = -abs * 36;
     const rotateY = Math.max(-14, Math.min(14, -offset * 6.5));
     const zIndex = Math.round(30 - abs * 4);
-    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.35);
-    const brightness = abs < 0.15 ? 1 : Math.max(0.8, 1 - abs * 0.08);
+    const opacity = abs > maxVisible ? 0 : Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.45);
 
     card.style.transform = `translate3d(${translateX.toFixed(2)}px, 0, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
     card.style.zIndex = zIndex;
     card.style.opacity = opacity.toFixed(3);
-    card.style.filter = `brightness(${brightness.toFixed(3)})`;
+    card.style.visibility = abs > maxVisible + 0.2 ? "hidden" : "visible";
     card.style.pointerEvents = abs > maxVisible ? "none" : "auto";
     card.classList.toggle("is-active", abs < 0.38);
   });
@@ -629,7 +628,7 @@ function renderProducts() {
     card.style.animationDelay = `${Math.min(idx * 45, 270)}ms`;
     card.innerHTML = `
       <div class="product-img-box">
-        <img src="${product.variants[0].image}" alt="${product.name}" loading="lazy" />
+        <img src="${product.variants[0].image}" alt="${product.name}" loading="lazy" decoding="async" />
         ${product.tag ? `<span class="product-tag">${product.tag}</span>` : ""}
         <button class="product-fav-btn ${isFav ? "is-fav" : ""}" data-fav-id="${product.id}" aria-label="Favorite">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
