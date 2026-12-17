@@ -716,7 +716,10 @@ function renderProducts() {
           <span>(${product.reviews})</span>
         </div>
         <div class="product-card-bottom">
-          <span class="product-price">${formatINR(product.price)}</span>
+          <div class="product-price-group">
+            <span class="product-price">${formatINR(product.price)}</span>
+            ${product.mrp && product.mrp > product.price ? `<span class="product-mrp">${formatINR(product.mrp)}</span>` : ""}
+          </div>
           <button class="quick-add-btn" data-quick-add="${product.id}" aria-label="Quick add to cart">+</button>
         </div>
       </div>
