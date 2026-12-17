@@ -146,6 +146,21 @@ let didSwipeDrag = false;
 let currentPos = 0;   // Smoothly interpolated float position
 let targetPos = 0;    // Target float/integer position
 let rafId = null;
+let lastFrameTime = 0;
+let lastActiveDotIdx = -1;
+
+// Cached references & metrics (zero DOM queries during 60/120fps swipe)
+let heroCards = [];
+let heroDotsList = [];
+let heroMetrics = { isDesktop: false, stepX: 85, maxVisible: 1.65, dragScale: 185 };
+
+function updateHeroMetrics() {
+  const w = window.innerWidth;
+  heroMetrics.isDesktop = w >= 768;
+  heroMetrics.stepX = heroMetrics.isDesktop ? 140 : Math.round(w * 0.23);
+  heroMetrics.maxVisible = heroMetrics.isDesktop ? 3.2 : 1.65;
+  heroMetrics.dragScale = heroMetrics.isDesktop ? 240 : Math.max(175, w * 0.52);
+}
 
 function mod(n, m) {
   return ((n % m) + m) % m;
@@ -219,6 +234,9 @@ function initHeroSlider() {
     heroDots.appendChild(dot);
   });
 
+  heroCards = Array.from(fannedTrack.querySelectorAll(".fanned-card"));
+  heroDotsList = Array.from(heroDots.querySelectorAll(".slider-dot"));
+  updateHeroMetrics();
   renderHeroFrame();
   startAutoSwipe();
 }
@@ -237,29 +255,26 @@ function goToSlideShortest(idx) {
 
 function renderHeroFrame() {
   const total = HERO_SLIDES.length;
-  const isDesktop = window.innerWidth >= 768;
-  const stepX = isDesktop ? 140 : Math.round(window.innerWidth * 0.23);
-  const maxVisible = isDesktop ? 3.2 : 1.65;
-  const cards = fannedTrack.querySelectorAll(".fanned-card");
-  const dots = heroDots.querySelectorAll(".slider-dot");
+  const { stepX, maxVisible } = heroMetrics;
   const activeIdx = mod(Math.round(currentPos), total);
   state.heroIndex = activeIdx;
 
-  cards.forEach((card, idx) => {
+  for (let idx = 0; idx < heroCards.length; idx++) {
+    const card = heroCards[idx];
     let offset = idx - mod(currentPos, total);
     if (offset > total / 2) offset -= total;
     if (offset < -total / 2) offset += total;
 
     const abs = Math.abs(offset);
-    if (abs > maxVisible + 0.15) {
-      card.style.display = "none";
-      card.classList.remove("is-active");
-      return;
+    if (abs > maxVisible + 0.25) {
+      card.style.opacity = "0";
+      card.style.pointerEvents = "none";
+      card.style.transform = `translate3d(${offset > 0 ? 500 : -500}px, 0, 0) scale(0.72)`;
+      continue;
     }
 
-    card.style.display = "block";
     const scale = Math.max(0.72, 1 - abs * 0.1);
-    const curvedOffset = Math.sign(offset) * Math.pow(abs, 0.92);
+    const curvedOffset = offset < 0 ? -Math.pow(abs, 0.92) : Math.pow(abs, 0.92);
     const translateX = curvedOffset * stepX;
     const zIndex = Math.round(30 - abs * 4);
     const opacity = Math.max(0, 1 - Math.pow(abs / (maxVisible + 0.3), 1.8) * 0.45);
@@ -268,19 +283,30 @@ function renderHeroFrame() {
     card.style.zIndex = zIndex;
     card.style.opacity = opacity.toFixed(3);
     card.style.pointerEvents = "auto";
-    card.classList.toggle("is-active", abs < 0.38);
-  });
+  }
 
-  dots.forEach((dot, idx) => {
-    dot.classList.toggle("active", idx === activeIdx);
-  });
+  // Only touch DOM classes when the active center card actually changes
+  if (activeIdx !== lastActiveDotIdx) {
+    lastActiveDotIdx = activeIdx;
+    for (let i = 0; i < heroCards.length; i++) {
+      heroCards[i].classList.toggle("is-active", i === activeIdx);
+    }
+    for (let i = 0; i < heroDotsList.length; i++) {
+      heroDotsList[i].classList.toggle("active", i === activeIdx);
+    }
+  }
 }
 
 function startPhysicsLoop() {
   if (rafId) return;
-  const step = () => {
-    // 1:1 instant finger tracking while dragging; smooth iOS spring settle on release
+  lastFrameTime = performance.now();
+
+  const step = (now) => {
+    const dt = Math.min(32, Math.max(4, now - lastFrameTime));
+    lastFrameTime = now;
+
     if (pointerDown) {
+      // Direct 1:1 finger tracking synced to display vsync (60Hz / 120Hz)
       currentPos = targetPos;
       renderHeroFrame();
       rafId = requestAnimationFrame(step);
@@ -288,9 +314,6 @@ function startPhysicsLoop() {
     }
 
     const diff = targetPos - currentPos;
-    // Calm, slower iOS-style settle
-    const ease = Math.abs(diff) > 1.2 ? 0.12 : 0.095;
-
     if (Math.abs(diff) < 0.001) {
       currentPos = targetPos;
       renderHeroFrame();
@@ -298,7 +321,10 @@ function startPhysicsLoop() {
       return;
     }
 
-    currentPos += diff * ease;
+    // Frame-rate independent exponential smoothing (identical feel at 60Hz & 120Hz)
+    const speed = Math.abs(diff) > 1.2 ? 0.0085 : 0.0068;
+    const factor = 1 - Math.exp(-speed * dt);
+    currentPos += diff * factor;
     renderHeroFrame();
     rafId = requestAnimationFrame(step);
   };
@@ -377,11 +403,9 @@ window.addEventListener("pointermove", (e) => {
   lastPointerX = e.clientX;
   lastPointerTime = now;
 
-  // Slower, controlled drag scale for smooth card-by-card feel
-  const dragScale = window.innerWidth >= 768 ? 240 : Math.max(175, window.innerWidth * 0.52);
-  targetPos = dragStartTargetPos - dx / dragScale;
-  currentPos = targetPos;
-  renderHeroFrame();
+  // Slower, controlled drag scale for smooth card-by-card feel (rendered only on rAF vsync)
+  targetPos = dragStartTargetPos - dx / heroMetrics.dragScale;
+  startPhysicsLoop();
 });
 
 function finishSwipe() {
@@ -410,7 +434,10 @@ function finishSwipe() {
 window.addEventListener("pointerup", finishSwipe);
 window.addEventListener("pointercancel", finishSwipe);
 
-window.addEventListener("resize", renderHeroFrame);
+window.addEventListener("resize", () => {
+  updateHeroMetrics();
+  renderHeroFrame();
+});
 
 /* ==========================================================================
    2. HOME VIEW vs CATEGORY PAGE DRILL-DOWN (With Browser/Mobile Back Support)

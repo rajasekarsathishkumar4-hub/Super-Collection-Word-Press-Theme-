@@ -528,13 +528,12 @@ a {
   border-radius: 26px;
   overflow: hidden;
   background: #e6eaef;
+  box-shadow: 0 8px 20px rgba(20, 30, 43, 0.12);
   cursor: pointer;
+  will-change: transform, opacity;
+  contain: layout style paint;
   backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-.fanned-card.is-active {
-  box-shadow: 0 12px 26px rgba(20, 32, 48, 0.16);
+  transform: translate3d(0, 0, 0);
 }
 
 @media (min-width: 768px) {
@@ -1244,6 +1243,8 @@ a {
   transition: transform var(--transition), box-shadow var(--transition);
   cursor: pointer;
   contain: layout style paint;
+  content-visibility: auto;
+  contain-intrinsic-size: 290px;
 }
 
 .product-card:hover {
