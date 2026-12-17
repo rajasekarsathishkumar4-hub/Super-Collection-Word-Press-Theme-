@@ -279,11 +279,19 @@ function renderHeroFrame() {
 function startPhysicsLoop() {
   if (rafId) return;
   const step = () => {
-    // Slow, weighted iOS-like damping
-    const ease = pointerDown ? 0.28 : 0.11;
-    const diff = targetPos - currentPos;
+    // 1:1 instant finger tracking while dragging; smooth iOS spring settle on release
+    if (pointerDown) {
+      currentPos = targetPos;
+      renderHeroFrame();
+      rafId = requestAnimationFrame(step);
+      return;
+    }
 
-    if (Math.abs(diff) < 0.001 && !pointerDown) {
+    const diff = targetPos - currentPos;
+    // Faster initial catch-up for fast flicks, gentle settle at the end
+    const ease = Math.abs(diff) > 1.2 ? 0.17 : 0.125;
+
+    if (Math.abs(diff) < 0.001) {
       currentPos = targetPos;
       renderHeroFrame();
       rafId = null;
@@ -358,19 +366,22 @@ window.addEventListener("pointermove", (e) => {
   if (!pointerDown) return;
   const now = performance.now();
   const dx = e.clientX - pointerStartX;
-  if (Math.abs(dx) > 6) {
+  if (Math.abs(dx) > 5) {
     didSwipeDrag = true;
   }
 
-  const dt = Math.max(8, now - lastPointerTime);
-  pointerVelocity = (e.clientX - lastPointerX) / dt;
+  const dt = Math.max(6, now - lastPointerTime);
+  // Smooth exponential moving average for accurate flick velocity
+  const instVel = (e.clientX - lastPointerX) / dt;
+  pointerVelocity = pointerVelocity * 0.4 + instVel * 0.6;
   lastPointerX = e.clientX;
   lastPointerTime = now;
 
-  // Slightly weighted drag sensitivity for smooth, controlled iOS feel
-  const dragScale = window.innerWidth >= 768 ? 220 : Math.max(140, window.innerWidth * 0.45);
+  // 1:1 responsive drag scale (slow finger = slow move, fast finger = fast move)
+  const dragScale = window.innerWidth >= 768 ? 175 : Math.max(115, window.innerWidth * 0.34);
   targetPos = dragStartTargetPos - dx / dragScale;
-  startPhysicsLoop();
+  currentPos = targetPos;
+  renderHeroFrame();
 });
 
 function finishSwipe() {
@@ -378,9 +389,17 @@ function finishSwipe() {
   pointerDown = false;
   fannedSliderWrapper.classList.remove("is-dragging");
 
-  // Apply gentle momentum from swipe velocity, then snap to nearest card
-  const momentum = -pointerVelocity * 0.45;
-  targetPos = Math.round(targetPos + momentum);
+  // Slow swipe -> settle to nearest/next card; Fast flick -> glide across multiple cards
+  const momentum = Math.max(-2.6, Math.min(2.6, -pointerVelocity * 0.85));
+  const projected = currentPos + momentum;
+  const dxFromStart = currentPos - dragStartTargetPos;
+
+  if (Math.abs(momentum) < 0.25 && Math.abs(dxFromStart) > 0.22) {
+    targetPos = Math.round(dragStartTargetPos + Math.sign(dxFromStart));
+  } else {
+    targetPos = Math.round(projected);
+  }
+
   startPhysicsLoop();
 
   setTimeout(() => {
