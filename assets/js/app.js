@@ -288,8 +288,8 @@ function startPhysicsLoop() {
     }
 
     const diff = targetPos - currentPos;
-    // Faster initial catch-up for fast flicks, gentle settle at the end
-    const ease = Math.abs(diff) > 1.2 ? 0.17 : 0.125;
+    // Calm, slower iOS-style settle
+    const ease = Math.abs(diff) > 1.2 ? 0.12 : 0.095;
 
     if (Math.abs(diff) < 0.001) {
       currentPos = targetPos;
@@ -313,7 +313,7 @@ function startAutoSwipe() {
       targetPos += 1;
       startPhysicsLoop();
     }
-  }, 3600);
+  }, 4500);
 }
 
 function stopAutoSwipe() {
@@ -377,8 +377,8 @@ window.addEventListener("pointermove", (e) => {
   lastPointerX = e.clientX;
   lastPointerTime = now;
 
-  // 1:1 responsive drag scale (slow finger = slow move, fast finger = fast move)
-  const dragScale = window.innerWidth >= 768 ? 175 : Math.max(115, window.innerWidth * 0.34);
+  // Slower, controlled drag scale for smooth card-by-card feel
+  const dragScale = window.innerWidth >= 768 ? 240 : Math.max(175, window.innerWidth * 0.52);
   targetPos = dragStartTargetPos - dx / dragScale;
   currentPos = targetPos;
   renderHeroFrame();
@@ -389,12 +389,12 @@ function finishSwipe() {
   pointerDown = false;
   fannedSliderWrapper.classList.remove("is-dragging");
 
-  // Slow swipe -> settle to nearest/next card; Fast flick -> glide across multiple cards
-  const momentum = Math.max(-2.6, Math.min(2.6, -pointerVelocity * 0.85));
+  // Gentle momentum so cards don't fly too fast
+  const momentum = Math.max(-1.5, Math.min(1.5, -pointerVelocity * 0.45));
   const projected = currentPos + momentum;
   const dxFromStart = currentPos - dragStartTargetPos;
 
-  if (Math.abs(momentum) < 0.25 && Math.abs(dxFromStart) > 0.22) {
+  if (Math.abs(momentum) < 0.22 && Math.abs(dxFromStart) > 0.2) {
     targetPos = Math.round(dragStartTargetPos + Math.sign(dxFromStart));
   } else {
     targetPos = Math.round(projected);
